@@ -303,7 +303,11 @@ Di solito no: ProjectLinks la ritrova da solo. Se la vedi in rosso come *non tro
 No. Le cartelle del NAS appaiono come *disco non collegato* e il backup aspetta. Quando il NAS torna raggiungibile, tutto riparte da solo.
 
 **Il backup si è fermato e mi chiede conferma. Che faccio?**
-Vuol dire che in una cartella sono cambiati molti file tutti insieme. Guarda l'elenco nella pagina Backup: se sei stato tu (per esempio hai riorganizzato una cartella), conferma. Se non te lo aspettavi, non confermare e controlla il PC.
+Vuol dire che in una cartella sono cambiati o spariti molti file tutti insieme, oppure che sono comparsi tanti file nuovi di tipi mai salvati prima. Guarda l'elenco nella pagina Backup: se sei stato tu (per esempio hai riorganizzato una cartella), conferma. Se non te lo aspettavi, non confermare e controlla il PC.
+
+Finché aspetta la tua risposta te lo fa notare anche con la finestra chiusa: l'icona di ProjectLinks vicino all'orologio mostra un punto esclamativo arancione, compare una notifica (cliccala per aprire la pagina Backup) e ogni ora arriva un promemoria. Se la finestra è ridotta a icona, il suo pulsante sulla barra delle applicazioni lampeggia.
+
+Se il PC si spegne o si riavvia durante un backup, al riavvio il backup riprende da dove era arrivato, senza chiederti conferma per i file che non aveva ancora copiato.
 
 **Dove sono i miei dati?**
 L'elenco di progetti e collegamenti è sul tuo PC, in un piccolo database. I tuoi file restano dove li hai messi. Niente viene inviato su Internet.
