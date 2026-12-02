@@ -6,6 +6,13 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font); margi
 .demo-start-head { display: flex; gap: 16px; align-items: center; }
 .demo-start-head h1 { font: 600 28px var(--font-display); margin: 0; }
 .demo-start-head p { margin: 4px 0 0; color: var(--muted); }
+.demo-pitch { margin-top: 32px; }
+.demo-claim { font: 600 clamp(26px, 5vw, 36px)/1.15 var(--font-display); margin: 0 0 10px; letter-spacing: -.01em; }
+.demo-lead { font-size: 17px; color: var(--ink-2); margin: 0 0 24px; max-width: 62ch; }
+.demo-benefits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.demo-benefits li { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r-panel); }
+.demo-benefits b { font: 600 15.5px var(--font-display); }
+.demo-benefits span { color: var(--muted); font-size: 14px; }
 .demo-start h2 { font: 600 18px var(--font-display); margin: 36px 0 14px; }
 .demo-profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .demo-profile { display: flex; flex-direction: column; gap: 8px; text-align: left; font: inherit; color: inherit; cursor: pointer;
