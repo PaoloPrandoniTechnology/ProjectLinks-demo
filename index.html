@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ProjectLinks: demo</title>
-    <meta name="description" content="Prova ProjectLinks nel browser: progetti, aree, ricerca, scadenze e backup su file finti. Niente viene inviato." />
+    <title>ProjectLinks: i file del tuo lavoro in un posto solo</title>
+    <meta name="description" content="ProjectLinks raccoglie per cliente e per commessa i file sparsi tra PC, dischi e NAS: apertura con un clic, ricerca nei documenti, scadenze e backup sul NAS. Provalo nel browser." />
     <script>
         // GitHub Pages serves the demo under /<repository>/; locally it is the site root.
         document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '" />');
@@ -17,25 +17,43 @@
 <body>
     <div id="app">
         <main class="demo-start" id="demo-start">
-            <header class="demo-start-head">
-                <img src="favicon.svg" alt="" width="40" height="40" />
-                <div>
-                    <h1>ProjectLinks</h1>
-                    <p>Il posto unico per i file della tua attività.</p>
+            <header class="demo-hero" id="prova">
+                <div class="demo-brand"><img src="favicon.svg" alt="" width="36" height="36" /><span>ProjectLinks</span></div>
+                <h1 class="demo-claim">Tutti i file del tuo lavoro, in un posto solo.</h1>
+                <p class="demo-lead">ProjectLinks raccoglie per cliente e per commessa le cartelle sparse tra PC, dischi e NAS. Le apri con un clic, ci cerchi dentro e sono sempre al sicuro nel backup. Senza spostare niente.</p>
+                <p class="demo-cta-title">Provalo subito nel browser: scegli un esempio</p>
+                <div class="demo-profiles">
+                    <button class="demo-profile" data-profile="tecnico">
+                        <b>Tecnico di automazione</b>
+                        <span>Commesse con PLC, firmware ESP32 e schemi elettrici, aree Amministrazione, Commerciale e Banca.</span>
+                        <span class="demo-go">Apri la demo <span aria-hidden="true">→</span></span>
+                    </button>
+                    <button class="demo-profile" data-profile="consulente">
+                        <b>Consulente ISO e formazione finanziata</b>
+                        <span>Certificazioni ISO 9001, 14001 e 45001, piani Fondimpresa e corsi FSE divisi in fasi.</span>
+                        <span class="demo-go">Apri la demo <span aria-hidden="true">→</span></span>
+                    </button>
                 </div>
-            </header>
-            <section class="demo-pitch">
-                <p class="demo-claim">Smetti di cercare i file. Torna a lavorare.</p>
-                <p class="demo-lead">Offerte sul disco, documenti sul NAS, fatture in un'altra cartella: ProjectLinks riunisce tutto per cliente e per commessa, senza spostare niente.</p>
+                <div class="demo-loading" id="demo-loading" hidden>
+                    <div class="demo-spinner"></div>
+                    <p id="demo-progress">Avvio di ProjectLinks…</p>
+                    <p class="demo-hint">La prima volta scarica circa 15 MB, poi resta nella cache del browser.</p>
+                </div>
+                <p class="demo-note">È il programma vero, con file di esempio: niente da installare, niente viene inviato. Ricaricando la pagina si ricomincia da capo.</p>
                 <p class="demo-guides">
-                    <a class="demo-guide main" href="ProjectLinks-manuale.pdf"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3 M8 7v5 M5.8 9.8 8 12l2.2-2.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Scarica la guida in PDF</a>
-                    <a class="demo-guide" href="manuale.html">Leggi la guida illustrata</a>
+                    <a class="demo-guide" href="ProjectLinks-manuale.pdf"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3 M8 7v5 M5.8 9.8 8 12l2.2-2.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Guida in PDF</a>
                 </p>
+            </header>
+
+            <section class="demo-why">
+                <h2 class="demo-section">Perché usare ProjectLinks</h2>
+                <p class="demo-section-lead">Ogni giorno si perde tempo a cercare un'offerta, l'ultima versione di uno schema, la fattura del mese scorso. E basta un disco rotto per perdere anni di lavoro. ProjectLinks risolve entrambe le cose.</p>
+
                 <div class="demo-backup">
                     <div class="demo-backup-head">
                         <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6z M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
                         <div>
-                            <h2>Il backup che protegge il tuo lavoro</h2>
+                            <h3>Il backup che protegge il tuo lavoro</h3>
                             <p>Anni di progetti, offerte e documenti al sicuro sul tuo NAS, senza pensarci.</p>
                         </div>
                     </div>
@@ -46,6 +64,7 @@
                         <li><b>Si ferma se qualcosa non va</b><span>Se di colpo spariscono o cambiano molti file, per un virus o un errore, si blocca e ti chiede conferma prima di toccare il NAS.</span></li>
                     </ul>
                 </div>
+
                 <ul class="demo-benefits">
                     <li><b>Un clic, tutta la commessa</b><span>Apri insieme tutte le cartelle di un lavoro, ovunque si trovino.</span></li>
                     <li><b>Trovi tutto in pochi secondi</b><span>Cerca per nome, cliente o parola scritta dentro PDF, Word ed Excel.</span></li>
@@ -55,29 +74,16 @@
                     <li><b>Tutto resta sul tuo PC</b><span>Niente cloud, niente dati a terzi. I tuoi documenti sono solo tuoi.</span></li>
                 </ul>
             </section>
-            <h2>Scegli con quale lavoro provarlo</h2>
-            <div class="demo-profiles">
-                <button class="demo-profile" data-profile="tecnico">
-                    <span class="demo-profile-tag">Profilo 1</span>
-                    <b>Tecnico di automazione</b>
-                    <span>Quadri elettrici, PLC, firmware ESP32 e software per i clienti. Aree Amministrazione, Commerciale e Banca.</span>
-                    <ul><li>4 commesse con codice, schemi e documenti</li><li>una cartella sul NAS spento e un file non trovato</li><li>scadenze del mutuo, del commercialista e dei collaudi</li></ul>
-                    <span class="demo-go">Entra</span>
-                </button>
-                <button class="demo-profile" data-profile="consulente">
-                    <span class="demo-profile-tag">Profilo 2</span>
-                    <b>Consulente ISO e formazione finanziata</b>
-                    <span>Libero professionista: certificazioni ISO 9001, 14001 e 45001, piani formativi Fondimpresa e corsi FSE.</span>
-                    <ul><li>commesse divise in fasi: analisi, documenti, audit, riesame, certificazione</li><li>piano formativo con progettazione, registri presenze e rendicontazione</li><li>modelli e riassunti delle norme da riusare</li></ul>
-                    <span class="demo-go">Entra</span>
-                </button>
-            </div>
-            <p class="demo-note">È il programma vero, che gira tutto nel tuo browser: puoi creare progetti, collegare cartelle, cercare dentro i documenti, segnare le scadenze come fatte, fare un backup e ripristinare un file. I file sono finti e stanno solo in memoria; nulla viene inviato. Ricaricando la pagina si ricomincia da capo.</p>
-            <div class="demo-loading" id="demo-loading" hidden>
-                <div class="demo-spinner"></div>
-                <p id="demo-progress">Avvio di ProjectLinks…</p>
-                <p class="demo-hint">La prima volta scarica circa 15 MB, poi resta nella cache del browser.</p>
-            </div>
+
+            <section class="demo-how">
+                <h2 class="demo-section">Come funziona</h2>
+                <ol class="demo-steps">
+                    <li><b>Crea un progetto</b><span>Una commessa, un cliente, o un'area fissa come Amministrazione.</span></li>
+                    <li><b>Collega le cartelle</b><span>Trascinale da Esplora file: restano dove sono, su PC, dischi o NAS.</span></li>
+                    <li><b>Lavora</b><span>Apri, cerca e tieni d'occhio le scadenze. Il backup pensa al resto.</span></li>
+                </ol>
+                <p class="demo-end"><a class="demo-guide main" href="#prova">Prova la demo <span aria-hidden="true">↑</span></a></p>
+            </section>
         </main>
     </div>
     <div id="blazor-error-ui" hidden>Qualcosa non ha funzionato. <a href="">Ricomincia</a></div>
