@@ -2,6 +2,8 @@
 
 Guida per iniziare, anche se non hai mai usato il programma. Le immagini vengono da una demo con **dati inventati**: aziende, clienti e importi non esistono.
 
+Da stampare o tenere sul PC: c'è anche la **[versione PDF](ProjectLinks-manuale.pdf)**.
+
 > **In una frase.** ProjectLinks raccoglie in un posto solo le cartelle e i file di ogni lavoro, anche se sono sparsi su dischi diversi o sul NAS. Li apri con un clic, li cerchi anche dentro i documenti e ne tiene una copia di sicurezza sul NAS.
 >
 > **Non tocca i tuoi file.** Non li sposta, non li rinomina, non li cancella. Ricorda solo dove si trovano.
@@ -28,6 +30,7 @@ Guida per iniziare, anche se non hai mai usato il programma. Le immagini vengono
 - Fai doppio clic su **ProjectLinks.exe** (o sul suo collegamento nel desktop).
 - Si apre una finestra come quella qui sotto.
 - Quando chiudi la finestra con la **X**, il programma resta attivo come piccola icona vicino all'orologio di Windows: così continua a fare il backup. Per chiuderlo del tutto: tasto destro sull'icona, poi **Esci**.
+- Se fermi il mouse sopra l'icona, compare un piccolo riepilogo: progetti in corso, collegamenti da controllare, ultimo backup e ultimo controllo dei file.
 
 Se apri ProjectLinks quando è già aperto, ritrovi la stessa finestra: non se ne aprono due.
 
@@ -43,6 +46,10 @@ La finestra ha sempre tre parti.
 | **In alto** | La ricerca, sempre a portata di mano. Puoi anche premere **Ctrl+K** da qualsiasi pagina. | ![Ricerca in alto](img/d-ricerca-in-alto.png) |
 | **Al centro** | La pagina che stai guardando. | |
 
+**Più spazio alla pagina.** Trascina il bordo destro della barra a sinistra per allargarla o stringerla (doppio clic sul bordo: larghezza normale). Il pulsante accanto al nome del programma la riduce alle sole icone e ai colori dei progetti: passando sopra col mouse vedi i nomi. Il programma si ricorda la scelta.
+
+![Barra laterale compatta](img/barra-compatta.png)
+
 Nella pagina **Inizio** quattro riquadri ti dicono a colpo d'occhio se va tutto bene:
 
 ![Riquadri di stato](img/d-riepilogo.png)
@@ -52,7 +59,15 @@ Nella pagina **Inizio** quattro riquadri ti dicono a colpo d'occhio se va tutto 
 - **Spazio sul NAS**: quanto spazio resta.
 - **Collegamenti**: se qualcosa non si trova più. Il riquadro diventa arancione e ti dice dove guardare.
 
-Sotto trovi i **Preferiti**, gli **Usati di recente** e le schede di aree e progetti.
+Subito sotto c'è il calendario **Attività sui file**: un quadratino per ogni giorno dell'ultimo anno, più scuro quanti più file hai modificato quel giorno (il colore più acceso è il giorno di lavoro più intenso). Passa il mouse su un quadratino per leggere data e numero. Contano tutte le modifiche ai file collegati, anche quelle fatte con altri programmi.
+
+![Calendario dell'attività](img/d-calendario.png)
+
+Seguono due grafici: **File per progetto** (quanti file di ogni progetto la ricerca conosce) e **Stato dei collegamenti** (quanti sono raggiungibili, su un disco non collegato o non trovati).
+
+![Grafici](img/d-grafici.png)
+
+Più in basso trovi i **Preferiti**, gli **Usati di recente** e le schede di aree e progetti.
 
 ## 3. Creare un progetto o un'area
 
@@ -142,7 +157,9 @@ Se non ci riesce, te lo dice con un colore:
 
 ## 7. Preferiti e recenti
 
-Metti la **stella ☆** su progetti, aree, cartelle o file che usi spesso: li ritrovi nella pagina Inizio.
+Metti la **stella ☆** su progetti, aree, cartelle o file che usi spesso: li ritrovi nella pagina Inizio. Per toglierla clicca di nuovo la stella e conferma con **Togli**: così un clic sbagliato non cancella un preferito.
+
+![Conferma per togliere un preferito](img/d-togli-preferito.png)
 
 ![Preferiti](img/d-preferiti.png)
 
@@ -248,6 +265,14 @@ Il ripristino crea sempre **file nuovi**, accanto agli originali: non sovrascriv
 ### Archivio
 
 I progetti conclusi si possono **archiviare** (menu **⋯** in alto nella pagina del progetto → *Archivia*): spariscono dagli elenchi ma restano intatti. Li ritrovi in **Impostazioni → Archivio** e li riporti tra gli attivi con un clic.
+
+### Eliminare un progetto o un'area
+
+Menu **⋯** del progetto → *Elimina da ProjectLinks…*, oppure il cestino accanto al progetto in **Impostazioni → Archivio**. Per sicurezza devi scrivere il nome esatto del progetto. Vengono tolti solo i dati di ProjectLinks (collegamenti, storico, ricerca, preferiti e recenti): **i file e le cartelle sul disco non vengono toccati**. Prima di eliminare il programma salva una copia dei suoi dati; per tornare indietro usa *Impostazioni → Ricerca e dati → Riprendere i dati da una copia*.
+
+![Conferma di eliminazione](img/d-elimina.png)
+
+Il pulsante **Elimina da ProjectLinks** resta spento finché il nome scritto non è identico.
 
 ## 12. Domande frequenti
 
