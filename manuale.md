@@ -250,6 +250,8 @@ Premi il pulsante con il numero di versioni di un file per vedere la versione at
 
 Il ripristino crea sempre **file nuovi**, accanto agli originali: non sovrascrive niente.
 
+Gli elenchi seguono quello che c'è davvero sul NAS. Se cancelli a mano delle versioni dalla cartella del backup, spariscono dagli elenchi appena apri la pagina Backup. Se cancelli un file da «Ultimo stato», il backup successivo lo copia di nuovo. Se scegli una cartella di destinazione nuova, il primo backup ci copia tutto; le versioni rimaste nella cartella vecchia non sono più elencate, ma restano lì. Quando il NAS non è raggiungibile gli elenchi restano com'erano.
+
 ## 11. Le altre impostazioni
 
 ### Programmi
