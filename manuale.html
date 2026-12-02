@@ -33,7 +33,9 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <li><a href="#9-preparare-uno-zip-per-il-cliente">Preparare uno ZIP per il cliente</a></li>
 <li><a href="#10-il-backup-sul-nas">Il backup sul NAS</a></li>
 <li><a href="#11-le-altre-impostazioni">Le altre impostazioni</a></li>
-<li><a href="#12-domande-frequenti">Domande frequenti</a></li>
+<li><a href="#12-scadenze-e-promemoria">Scadenze e promemoria</a></li>
+<li><a href="#13-assistenti-ai-mcp">Assistenti AI (MCP)</a></li>
+<li><a href="#14-domande-frequenti">Domande frequenti</a></li>
 </ol>
 <hr />
 <h2 id="1-aprire-il-programma">1. Aprire il programma</h2>
@@ -100,6 +102,7 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <li>Scegli <strong>Progetto</strong> o <strong>Area</strong>.</li>
 <li>Scrivi il nome. Cliente e date sono facoltativi.</li>
 <li>Se contiene documenti personali (estratti conto, buste paga), spunta <strong>Dati riservati</strong>: i file si cercheranno solo per nome e il loro contenuto non verrà letto.</li>
+<li>Per un lavoro per un cliente puoi spuntare <strong>È una commessa: prepara le sezioni</strong>: il progetto nasce già con le sezioni da <em>00 Contratto</em> a <em>07 Ore e fatturazione</em>.</li>
 <li>Premi <strong>Crea e aggiungi i file</strong>.</li>
 </ol>
 <p>Puoi cambiare idea più tardi: nella scheda <strong>Dettagli</strong> scegli di nuovo <em>Progetto</em> o <em>Area</em> e attivi o togli <em>Dati riservati</em>.</p>
@@ -277,7 +280,7 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <ul>
 <li><strong>File eliminati</strong>: i file che hai cancellato dal PC e che sono ancora sul NAS.</li>
 <li><strong>Versioni di un file</strong>: l'elenco di tutti i file che hanno versioni precedenti, subito visibile. Puoi ordinarlo per <em>Modificati di recente</em> oppure <em>Per cartella e nome</em> (i file restano raggruppati per sottocartella), scegliere una sola cartella del backup e cercare per nome o percorso.</li>
-<li><strong>Ripristina tutto</strong>: copia l'ultimo stato salvato sul NAS in una cartella nuova, per esempio su un PC nuovo.</li>
+<li><strong>Sfoglia e ripristina</strong>: scegli una cartella del backup e ci navighi dentro; con <em>Com'era al backup del …</em> la vedi com'era a un backup precedente. <em>Ripristina…</em> su una riga riporta quel file o quella sottocartella, sempre come copia nuova; <em>Ripristina questa cartella…</em> riporta la cartella che stai guardando. In fondo, <strong>Ripristina tutto…</strong> copia l'ultimo stato di tutte le cartelle in una cartella nuova, per esempio su un PC nuovo.</li>
 </ul>
 <p>Premi il pulsante con il numero di versioni di un file per vedere la versione attuale e tutte quelle precedenti, con la data. Per ognuna:</p>
 <ul>
@@ -317,7 +320,51 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <p>Menu <strong>⋯</strong> del progetto → <em>Elimina da ProjectLinks…</em>, oppure il cestino accanto al progetto in <strong>Impostazioni → Archivio</strong>. Per sicurezza devi scrivere il nome esatto del progetto. Vengono tolti solo i dati di ProjectLinks (collegamenti, storico, ricerca, preferiti e recenti): <strong>i file e le cartelle sul disco non vengono toccati</strong>. Prima di eliminare il programma salva una copia dei suoi dati; per tornare indietro usa <em>Impostazioni → Ricerca e dati → Riprendere i dati da una copia</em>.</p>
 <p><img alt="Conferma di eliminazione" src="img/d-elimina.png" /></p>
 <p>Il pulsante <strong>Elimina da ProjectLinks</strong> resta spento finché il nome scritto non è identico.</p>
-<h2 id="12-domande-frequenti">12. Domande frequenti</h2>
+<h2 id="12-scadenze-e-promemoria">12. Scadenze e promemoria</h2>
+<p>La pagina <strong>Scadenze e promemoria</strong> (nella colonna di sinistra) tiene due cose diverse:</p>
+<ul>
+<li>le <strong>scadenze</strong>: cose da fare entro una data, una volta o a ripetizione (tasse, bollo sulle fatture, estratto conto del mese, rinnovi). Più la data si avvicina, più si fanno notare: grigio quando è lontana, poi blu, poi ambra, bordo rosso il giorno stesso. Se la data è superata vanno <strong>in allarme</strong>: rosso pieno, in cima all'elenco, punto esclamativo sull'icona vicino all'orologio e un avviso ogni ora finché non le segni come fatte o le rimandi;</li>
+<li>i <strong>promemoria</strong>: cose da non dimenticare senza una data, come <em>Rispondere alla mail di Euromagneti</em>. Nella scheda <strong>Promemoria</strong> scrivi la frase, scegli se vuoi un'area e premi <strong>Invio</strong>. Restano lì finché non clicchi il cerchietto o <strong>Fatto</strong>. Non vanno mai in allarme. Se scopri che una data c'è, dal menu <strong>⋯</strong> scegli <strong>Dai una data</strong> e diventa una scadenza.</li>
+</ul>
+<p>Accanto alla voce della barra compare un numero: <strong>rosso</strong> (che pulsa) se qualcosa è in allarme, arancione se scade oggi, blu se scade nei prossimi giorni, grigio se ci sono solo promemoria. Le più vicine e i promemoria li trovi anche in <strong>Inizio</strong>, nel riquadro <em>Scadenze e promemoria</em>.</p>
+<p><strong>Per partire in un minuto</strong> premi <strong>Scadenze tipo</strong>: scegli dall'elenco quelle che ti riguardano (pensate per il regime forfettario) e premi <strong>Aggiungi le scelte</strong>. Per i rinnovi personali (assicurazione, PEC, firma digitale) scrivi tu la data. Le date sono quelle abituali: falle confermare dal commercialista, perché possono cambiare.</p>
+<p><strong>Una scadenza nuova</strong>: <strong>Nuova scadenza</strong>, oppure clic su un giorno del calendario. Scegli:
+- cosa fare e la data;
+- se si ripete (ogni mese, ogni 3 mesi, ogni anno…); per i mesi puoi scegliere <em>sempre l'ultimo giorno del mese</em>;
+- quanti giorni prima vuoi l'avviso;
+- l'area e la sezione dove stanno i documenti (per esempio <em>10 Amministrazione → Banca</em>): il pulsante <strong>Apri</strong> apre subito quelle cartelle.</p>
+<p>Se la data cade di sabato, domenica o in un giorno festivo, la scadenza passa al primo giorno lavorativo, come per gli F24 (si può togliere).</p>
+<p><strong>Quando l'hai fatta</strong> premi <strong>Fatto</strong>: puoi aggiungere una nota e il file che lo dimostra (la ricevuta, l'estratto conto). La scadenza passa da sola alla volta successiva e la trovi nella scheda <strong>Fatte</strong>. Se nella cartella della sezione è comparso un file nuovo, ProjectLinks te lo fa notare (<em>Sembra già fatto…</em>) e ti basta confermare: non segna mai nulla da solo.</p>
+<p><strong>Segnata per sbaglio?</strong> Nella scheda <strong>Fatte</strong> premi <strong>Rimetti da fare</strong> sulla riga: la scadenza torna alla data di quella volta. Si può fare solo sull'ultima volta di ogni scadenza; per tornare più indietro ripeti dall'ultima. Le volte annullate non spariscono: le ritrovi in fondo alla scheda <strong>Fatte</strong>, sotto <strong>Rimesse da fare</strong>, con la nota e il file che avevi allegato.</p>
+<p>Nel menu <strong>⋯</strong> di ogni scadenza: <strong>Ricordamelo domani</strong> (o tra 3 giorni, tra una settimana) sospende gli avvisi senza spostare la data; <strong>Salta questa volta</strong>; <strong>Modifica</strong>; <strong>Elimina</strong> (se ha già uno storico viene solo sospesa, e la ritrovi in <em>Concluse o sospese</em>).</p>
+<p><strong>Gli avvisi</strong> arrivano dall'icona vicino all'orologio, anche con la finestra chiusa: ogni ora per quello che è in ritardo o scade oggi, una volta al giorno per quello che scade nei prossimi giorni. Clicca l'avviso per aprire le scadenze. Se il PC era spento, li vedi appena riapri il programma.</p>
+<p><strong>Calendario</strong>: la scheda <em>Calendario</em> mostra il mese, con i giorni festivi in grigio e le scadenze colorate (rosso in ritardo, arancione oggi, blu nei prossimi giorni). Con <strong>Esporta calendario</strong> salvi un file <code>.ics</code> con i prossimi 12 mesi da aprire con Outlook o da importare nel calendario del telefono. È solo una copia: le modifiche si fanno in ProjectLinks.</p>
+<h2 id="13-assistenti-ai-mcp">13. Assistenti AI (MCP)</h2>
+<p>ProjectLinks ha un <strong>server MCP</strong> integrato: un assistente AI che gira sul tuo PC (Claude Code, Claude Desktop e gli altri programmi che supportano MCP, il protocollo standard per collegare gli assistenti ai programmi) può usare ProjectLinks come lo usi tu. Gli chiedi a parole <em>«trova l'offerta della pompa per Rossi e dimmi il prezzo»</em>, <em>«cosa scade questo mese?»</em>, <em>«il backup è a posto?»</em>, <em>«crea la commessa Verdi con le sezioni standard e collega la cartella D:\Lavoro\Verdi»</em>, e lui fa le ricerche, legge i documenti e ti risponde.</p>
+<p><strong>È spento finché non lo accendi.</strong> In <strong>Impostazioni → Assistenti AI</strong> attiva <em>Permetti agli assistenti AI di usare ProjectLinks</em>. Da quel momento l'assistente può <strong>consultare</strong>: progetti, aree, collegamenti, ricerca anche dentro i file, testo dei documenti, scadenze, promemoria, stato del backup, versioni salvate. Il resto lo decidi tu, con tre interruttori:</p>
+<ul>
+<li><strong>Modificare i dati di ProjectLinks</strong>: creare progetti e aree, collegare cartelle, aggiungere sezioni ed etichette, segnare scadenze e promemoria come fatti, avviare un controllo o il backup;</li>
+<li><strong>Aprire file e cartelle sul PC</strong>: come il tasto <strong>Apri</strong>;</li>
+<li><strong>Creare file nuovi</strong>: lo ZIP di consegna e i ripristini dal backup, sempre con un nome nuovo.</li>
+</ul>
+<p><strong>Cosa non può fare mai</strong>, qualunque cosa tu abbia acceso:</p>
+<ul>
+<li>modificare, spostare, rinominare o cancellare i tuoi file;</li>
+<li>leggere il contenuto dei progetti con <strong>dati riservati</strong> (vede solo i nomi dei file);</li>
+<li>uscire dalle cartelle collegate: il resto del disco per lui non esiste;</li>
+<li>confermare un backup in pausa per il blocco anomalie, cambiare le impostazioni del backup, eliminare progetti o storico, cambiare i propri permessi.</li>
+</ul>
+<p><strong>Collegare l'assistente.</strong> Nella stessa scheda trovi l'indirizzo, la <strong>chiave di accesso</strong> (salvata in Gestione credenziali di Windows: trattala come una password) e tre configurazioni pronte con il tasto <strong>Copia</strong>:</p>
+<ul>
+<li><strong>Claude Code</strong>: incolla il comando nel terminale;</li>
+<li><strong>Claude Desktop e altri programmi</strong>: incolla il testo nel loro file di configurazione MCP (per Claude Desktop è <code>claude_desktop_config.json</code>, dal menu <em>Impostazioni → Sviluppatore</em>). Usa <code>ProjectLinks.exe --mcp</code>: se ProjectLinks è chiuso, lo apre da solo ridotto a icona;</li>
+<li><strong>Altri assistenti (HTTP)</strong>: indirizzo e intestazione con la chiave.</li>
+</ul>
+<p><strong>Cambia chiave</strong> ne crea una nuova: gli assistenti già collegati smettono di funzionare finché non aggiorni la loro configurazione. Usalo se pensi che qualcuno l'abbia vista.</p>
+<p><strong>Ultime richieste</strong> mostra cosa ha chiesto ogni assistente, quando e con quale esito: è il registro, per controllare cosa ha fatto. Quando un assistente cambia qualcosa, lo vedi subito anche nella finestra, con un avviso in basso.</p>
+<p>Il server risponde solo a questo PC (<code>localhost</code>) e rifiuta le richieste che arrivano da pagine web: niente passa da internet attraverso ProjectLinks. Quello che chiedi all'assistente, invece, va al servizio dell'assistente che usi, secondo le sue regole.</p>
+<hr />
+<h2 id="14-domande-frequenti">14. Domande frequenti</h2>
 <p><strong>Se tolgo un file da un progetto, lo cancello?</strong>
 No. Togli solo il collegamento. Il file resta sul disco.</p>
 <p><strong>Ho spostato una cartella con Esplora file. Devo fare qualcosa?</strong>

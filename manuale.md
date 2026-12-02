@@ -21,7 +21,9 @@ Da stampare o tenere sul PC: c'è anche la **[versione PDF](ProjectLinks-manuale
 9. [Preparare uno ZIP per il cliente](#9-preparare-uno-zip-per-il-cliente)
 10. [Il backup sul NAS](#10-il-backup-sul-nas)
 11. [Le altre impostazioni](#11-le-altre-impostazioni)
-12. [Domande frequenti](#12-domande-frequenti)
+12. [Scadenze e promemoria](#12-scadenze-e-promemoria)
+13. [Assistenti AI (MCP)](#13-assistenti-ai-mcp)
+14. [Domande frequenti](#14-domande-frequenti)
 
 ---
 
@@ -82,7 +84,8 @@ Per crearne uno:
 2. Scegli **Progetto** o **Area**.
 3. Scrivi il nome. Cliente e date sono facoltativi.
 4. Se contiene documenti personali (estratti conto, buste paga), spunta **Dati riservati**: i file si cercheranno solo per nome e il loro contenuto non verrà letto.
-5. Premi **Crea e aggiungi i file**.
+5. Per un lavoro per un cliente puoi spuntare **È una commessa: prepara le sezioni**: il progetto nasce già con le sezioni da *00 Contratto* a *07 Ore e fatturazione*.
+6. Premi **Crea e aggiungi i file**.
 
 Puoi cambiare idea più tardi: nella scheda **Dettagli** scegli di nuovo *Progetto* o *Area* e attivi o togli *Dati riservati*.
 
@@ -273,7 +276,7 @@ Sotto, tre schede per recuperare i file:
 
 - **File eliminati**: i file che hai cancellato dal PC e che sono ancora sul NAS.
 - **Versioni di un file**: l'elenco di tutti i file che hanno versioni precedenti, subito visibile. Puoi ordinarlo per *Modificati di recente* oppure *Per cartella e nome* (i file restano raggruppati per sottocartella), scegliere una sola cartella del backup e cercare per nome o percorso.
-- **Ripristina tutto**: copia l'ultimo stato salvato sul NAS in una cartella nuova, per esempio su un PC nuovo.
+- **Sfoglia e ripristina**: scegli una cartella del backup e ci navighi dentro; con *Com'era al backup del …* la vedi com'era a un backup precedente. *Ripristina…* su una riga riporta quel file o quella sottocartella, sempre come copia nuova; *Ripristina questa cartella…* riporta la cartella che stai guardando. In fondo, **Ripristina tutto…** copia l'ultimo stato di tutte le cartelle in una cartella nuova, per esempio su un PC nuovo.
 
 Premi il pulsante con il numero di versioni di un file per vedere la versione attuale e tutte quelle precedenti, con la data. Per ognuna:
 
@@ -329,7 +332,67 @@ Menu **⋯** del progetto → *Elimina da ProjectLinks…*, oppure il cestino ac
 
 Il pulsante **Elimina da ProjectLinks** resta spento finché il nome scritto non è identico.
 
-## 12. Domande frequenti
+## 12. Scadenze e promemoria
+
+La pagina **Scadenze e promemoria** (nella colonna di sinistra) tiene due cose diverse:
+
+- le **scadenze**: cose da fare entro una data, una volta o a ripetizione (tasse, bollo sulle fatture, estratto conto del mese, rinnovi). Più la data si avvicina, più si fanno notare: grigio quando è lontana, poi blu, poi ambra, bordo rosso il giorno stesso. Se la data è superata vanno **in allarme**: rosso pieno, in cima all'elenco, punto esclamativo sull'icona vicino all'orologio e un avviso ogni ora finché non le segni come fatte o le rimandi;
+- i **promemoria**: cose da non dimenticare senza una data, come *Rispondere alla mail di Euromagneti*. Nella scheda **Promemoria** scrivi la frase, scegli se vuoi un'area e premi **Invio**. Restano lì finché non clicchi il cerchietto o **Fatto**. Non vanno mai in allarme. Se scopri che una data c'è, dal menu **⋯** scegli **Dai una data** e diventa una scadenza.
+
+Accanto alla voce della barra compare un numero: **rosso** (che pulsa) se qualcosa è in allarme, arancione se scade oggi, blu se scade nei prossimi giorni, grigio se ci sono solo promemoria. Le più vicine e i promemoria li trovi anche in **Inizio**, nel riquadro *Scadenze e promemoria*.
+
+**Per partire in un minuto** premi **Scadenze tipo**: scegli dall'elenco quelle che ti riguardano (pensate per il regime forfettario) e premi **Aggiungi le scelte**. Per i rinnovi personali (assicurazione, PEC, firma digitale) scrivi tu la data. Le date sono quelle abituali: falle confermare dal commercialista, perché possono cambiare.
+
+**Una scadenza nuova**: **Nuova scadenza**, oppure clic su un giorno del calendario. Scegli:
+- cosa fare e la data;
+- se si ripete (ogni mese, ogni 3 mesi, ogni anno…); per i mesi puoi scegliere *sempre l'ultimo giorno del mese*;
+- quanti giorni prima vuoi l'avviso;
+- l'area e la sezione dove stanno i documenti (per esempio *10 Amministrazione → Banca*): il pulsante **Apri** apre subito quelle cartelle.
+
+Se la data cade di sabato, domenica o in un giorno festivo, la scadenza passa al primo giorno lavorativo, come per gli F24 (si può togliere).
+
+**Quando l'hai fatta** premi **Fatto**: puoi aggiungere una nota e il file che lo dimostra (la ricevuta, l'estratto conto). La scadenza passa da sola alla volta successiva e la trovi nella scheda **Fatte**. Se nella cartella della sezione è comparso un file nuovo, ProjectLinks te lo fa notare (*Sembra già fatto…*) e ti basta confermare: non segna mai nulla da solo.
+
+**Segnata per sbaglio?** Nella scheda **Fatte** premi **Rimetti da fare** sulla riga: la scadenza torna alla data di quella volta. Si può fare solo sull'ultima volta di ogni scadenza; per tornare più indietro ripeti dall'ultima. Le volte annullate non spariscono: le ritrovi in fondo alla scheda **Fatte**, sotto **Rimesse da fare**, con la nota e il file che avevi allegato.
+
+Nel menu **⋯** di ogni scadenza: **Ricordamelo domani** (o tra 3 giorni, tra una settimana) sospende gli avvisi senza spostare la data; **Salta questa volta**; **Modifica**; **Elimina** (se ha già uno storico viene solo sospesa, e la ritrovi in *Concluse o sospese*).
+
+**Gli avvisi** arrivano dall'icona vicino all'orologio, anche con la finestra chiusa: ogni ora per quello che è in ritardo o scade oggi, una volta al giorno per quello che scade nei prossimi giorni. Clicca l'avviso per aprire le scadenze. Se il PC era spento, li vedi appena riapri il programma.
+
+**Calendario**: la scheda *Calendario* mostra il mese, con i giorni festivi in grigio e le scadenze colorate (rosso in ritardo, arancione oggi, blu nei prossimi giorni). Con **Esporta calendario** salvi un file `.ics` con i prossimi 12 mesi da aprire con Outlook o da importare nel calendario del telefono. È solo una copia: le modifiche si fanno in ProjectLinks.
+
+## 13. Assistenti AI (MCP)
+
+ProjectLinks ha un **server MCP** integrato: un assistente AI che gira sul tuo PC (Claude Code, Claude Desktop e gli altri programmi che supportano MCP, il protocollo standard per collegare gli assistenti ai programmi) può usare ProjectLinks come lo usi tu. Gli chiedi a parole *«trova l'offerta della pompa per Rossi e dimmi il prezzo»*, *«cosa scade questo mese?»*, *«il backup è a posto?»*, *«crea la commessa Verdi con le sezioni standard e collega la cartella D:\Lavoro\Verdi»*, e lui fa le ricerche, legge i documenti e ti risponde.
+
+**È spento finché non lo accendi.** In **Impostazioni → Assistenti AI** attiva *Permetti agli assistenti AI di usare ProjectLinks*. Da quel momento l'assistente può **consultare**: progetti, aree, collegamenti, ricerca anche dentro i file, testo dei documenti, scadenze, promemoria, stato del backup, versioni salvate. Il resto lo decidi tu, con tre interruttori:
+
+- **Modificare i dati di ProjectLinks**: creare progetti e aree, collegare cartelle, aggiungere sezioni ed etichette, segnare scadenze e promemoria come fatti, avviare un controllo o il backup;
+- **Aprire file e cartelle sul PC**: come il tasto **Apri**;
+- **Creare file nuovi**: lo ZIP di consegna e i ripristini dal backup, sempre con un nome nuovo.
+
+**Cosa non può fare mai**, qualunque cosa tu abbia acceso:
+
+- modificare, spostare, rinominare o cancellare i tuoi file;
+- leggere il contenuto dei progetti con **dati riservati** (vede solo i nomi dei file);
+- uscire dalle cartelle collegate: il resto del disco per lui non esiste;
+- confermare un backup in pausa per il blocco anomalie, cambiare le impostazioni del backup, eliminare progetti o storico, cambiare i propri permessi.
+
+**Collegare l'assistente.** Nella stessa scheda trovi l'indirizzo, la **chiave di accesso** (salvata in Gestione credenziali di Windows: trattala come una password) e tre configurazioni pronte con il tasto **Copia**:
+
+- **Claude Code**: incolla il comando nel terminale;
+- **Claude Desktop e altri programmi**: incolla il testo nel loro file di configurazione MCP (per Claude Desktop è `claude_desktop_config.json`, dal menu *Impostazioni → Sviluppatore*). Usa `ProjectLinks.exe --mcp`: se ProjectLinks è chiuso, lo apre da solo ridotto a icona;
+- **Altri assistenti (HTTP)**: indirizzo e intestazione con la chiave.
+
+**Cambia chiave** ne crea una nuova: gli assistenti già collegati smettono di funzionare finché non aggiorni la loro configurazione. Usalo se pensi che qualcuno l'abbia vista.
+
+**Ultime richieste** mostra cosa ha chiesto ogni assistente, quando e con quale esito: è il registro, per controllare cosa ha fatto. Quando un assistente cambia qualcosa, lo vedi subito anche nella finestra, con un avviso in basso.
+
+Il server risponde solo a questo PC (`localhost`) e rifiuta le richieste che arrivano da pagine web: niente passa da internet attraverso ProjectLinks. Quello che chiedi all'assistente, invece, va al servizio dell'assistente che usi, secondo le sue regole.
+
+---
+
+## 14. Domande frequenti
 
 **Se tolgo un file da un progetto, lo cancello?**
 No. Togli solo il collegamento. Il file resta sul disco.

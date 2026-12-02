@@ -183,7 +183,7 @@ document.addEventListener('click', e => {
     navigator.clipboard.writeText(item.dataset.copy).then(() => {
         const toast = document.createElement('div');
         toast.className = 'copy-toast';
-        toast.textContent = 'Percorso copiato';
+        toast.textContent = item.dataset.copyLabel || 'Percorso copiato';
         document.body.appendChild(toast);
         setTimeout(() => toast.remove(), 1600);
     });
