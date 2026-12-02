@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ProjectLinks">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a7cc8" />
+      <stop offset="1" stop-color="#143c6a" />
+    </linearGradient>
+  </defs>
+  <rect x="1.75" y="1.75" width="60.5" height="60.5" rx="14" fill="url(#tile)" />
+  <rect x="11" y="17" width="21" height="10.5" rx="3.75" fill="#f7faff" />
+  <rect x="11" y="23" width="42" height="29" rx="4.25" fill="#f7faff" />
+  <g transform="rotate(-45 32 36.75)" fill="none" stroke="#1b4e8f" stroke-width="3.25" stroke-linejoin="round">
+    <rect x="20" y="33.25" width="14.5" height="7" rx="3.5" />
+    <rect x="29.5" y="33.25" width="14.5" height="7" rx="3.5" />
+  </g>
+</svg>

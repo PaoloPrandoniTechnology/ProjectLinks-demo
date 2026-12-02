@@ -1,0 +1,270 @@
+# Manuale di ProjectLinks
+
+Guida per iniziare, anche se non hai mai usato il programma. Le immagini vengono da una demo con **dati inventati**: aziende, clienti e importi non esistono.
+
+> **In una frase.** ProjectLinks raccoglie in un posto solo le cartelle e i file di ogni lavoro, anche se sono sparsi su dischi diversi o sul NAS. Li apri con un clic, li cerchi anche dentro i documenti e ne tiene una copia di sicurezza sul NAS.
+>
+> **Non tocca i tuoi file.** Non li sposta, non li rinomina, non li cancella. Ricorda solo dove si trovano.
+
+## Indice
+
+1. [Aprire il programma](#1-aprire-il-programma)
+2. [La finestra in breve](#2-la-finestra-in-breve)
+3. [Creare un progetto o un'area](#3-creare-un-progetto-o-unarea)
+4. [Collegare cartelle e file](#4-collegare-cartelle-e-file)
+5. [La pagina di un progetto](#5-la-pagina-di-un-progetto)
+6. [Quando un file non si trova](#6-quando-un-file-non-si-trova)
+7. [Preferiti e recenti](#7-preferiti-e-recenti)
+8. [Cercare](#8-cercare)
+9. [Preparare uno ZIP per il cliente](#9-preparare-uno-zip-per-il-cliente)
+10. [Il backup sul NAS](#10-il-backup-sul-nas)
+11. [Le altre impostazioni](#11-le-altre-impostazioni)
+12. [Domande frequenti](#12-domande-frequenti)
+
+---
+
+## 1. Aprire il programma
+
+- Fai doppio clic su **ProjectLinks.exe** (o sul suo collegamento nel desktop).
+- Si apre una finestra come quella qui sotto.
+- Quando chiudi la finestra con la **X**, il programma resta attivo come piccola icona vicino all'orologio di Windows: così continua a fare il backup. Per chiuderlo del tutto: tasto destro sull'icona, poi **Esci**.
+
+Se apri ProjectLinks quando è già aperto, ritrovi la stessa finestra: non se ne aprono due.
+
+## 2. La finestra in breve
+
+![La pagina Inizio](img/inizio.png)
+
+La finestra ha sempre tre parti.
+
+| Dove | Cosa c'è | |
+|---|---|---|
+| **A sinistra** | Il menu principale e l'elenco di aree e progetti, ognuno col suo colore. Il campo *Filtra* trova un progetto scrivendo una parte del nome o del cliente. | ![Barra laterale](img/d-barra-laterale.png) |
+| **In alto** | La ricerca, sempre a portata di mano. Puoi anche premere **Ctrl+K** da qualsiasi pagina. | ![Ricerca in alto](img/d-ricerca-in-alto.png) |
+| **Al centro** | La pagina che stai guardando. | |
+
+Nella pagina **Inizio** quattro riquadri ti dicono a colpo d'occhio se va tutto bene:
+
+![Riquadri di stato](img/d-riepilogo.png)
+
+- **Backup sul NAS**: quando è stato fatto l'ultimo.
+- **Copia dei dati dell'app**: la copia dell'elenco di progetti e collegamenti.
+- **Spazio sul NAS**: quanto spazio resta.
+- **Collegamenti**: se qualcosa non si trova più. Il riquadro diventa arancione e ti dice dove guardare.
+
+Sotto trovi i **Preferiti**, gli **Usati di recente** e le schede di aree e progetti.
+
+## 3. Creare un progetto o un'area
+
+Prima una distinzione semplice:
+
+- un **progetto** è un lavoro con un inizio e una fine, di solito per un cliente (per esempio *Quadro elettrico linea 3*);
+- un'**area** è una parte stabile dell'attività, che non finisce mai (per esempio *Amministrazione* o *Commerciale*).
+
+Per crearne uno:
+
+1. Premi **+ Nuovo progetto o area** nella colonna di sinistra.
+2. Scegli **Progetto** o **Area**.
+3. Scrivi il nome. Cliente e date sono facoltativi.
+4. Premi **Crea e aggiungi i file**.
+
+![Nuovo progetto o area](img/nuovo-progetto.png)
+
+## 4. Collegare cartelle e file
+
+Collegare vuol dire dire a ProjectLinks *dove* sono le cose. I file restano dove sono.
+
+Hai tre modi, scegli quello più comodo:
+
+1. **Trascina** cartelle o file da Esplora file sulla finestra di ProjectLinks.
+2. In Esplora file, **tasto destro** su una cartella → **Aggiungi a ProjectLinks** (in Windows 11 è sotto *Mostra altre opzioni*; la voce si attiva nelle impostazioni, vedi sezione 11).
+3. Nella pagina **Collega file**, premi **Scegli una cartella** o **Scegli dei file**.
+
+![Collega file](img/collega.png)
+
+Poi scegli a quale progetto o area appartengono. La stessa cartella può stare in più progetti: per esempio una libreria usata da due lavori.
+
+## 5. La pagina di un progetto
+
+![Pagina di un progetto](img/progetto.png)
+
+### In alto: aprire tutto in un colpo
+
+![Intestazione del progetto](img/d-intestazione-progetto.png)
+
+- **Apri tutte le cartelle** apre ogni cartella del progetto in Esplora file, una finestra ciascuna.
+- **Apri in** apre l'intero progetto con un programma, per esempio Visual Studio Code.
+- La **stella** accanto al nome lo mette nei preferiti.
+
+![Menu Apri in](img/d-apri-in.png)
+
+### Al centro: cartelle e file
+
+Le cartelle sono raggruppate per **tipo di contenuto** (Codice, Documenti, Firmware, Schemi…).
+
+- Il pulsante **Apri** apre la cartella o il file.
+- La freccia **›** a sinistra mostra cosa c'è dentro. **Espandi tutto** apre tutte le cartelle insieme.
+- *«Anche in …»* sotto il nome ti avvisa che la stessa cosa è collegata anche a un altro progetto o area.
+
+![Progetto con le cartelle aperte](img/progetto-espanso.png)
+
+### Il menu «⋯»: tutte le altre azioni
+
+Ogni riga ha una sola azione principale, **Apri**. Le altre sono nel menu **⋯**:
+
+![Menu delle azioni](img/d-menu-azioni.png)
+
+- **Apri con**: scegli un programma diverso da quello solito.
+- **Mostra in Esplora file**: apre la cartella che contiene l'elemento.
+- **Nota e tipo di contenuto**: aggiungi un appunto o cambia il gruppo.
+- **Togli dal progetto**: toglie solo il collegamento. **Il file resta sul disco.**
+
+### Le altre schede del progetto
+
+- **Consegna**: prepara uno ZIP per il cliente (sezione 9).
+- **Dettagli**: nome, cliente, date, note e stato (in corso, in pausa, concluso).
+- **Registro**: la storia dei collegamenti, per esempio quando un file è stato spostato e ritrovato.
+
+Le **aree** funzionano allo stesso modo:
+
+![Pagina di un'area](img/area.png)
+
+## 6. Quando un file non si trova
+
+ProjectLinks controlla i collegamenti ogni giorno e quando qualcosa cambia. Se hai spostato un file con Esplora file, di solito lo **ritrova da solo** e aggiorna il percorso.
+
+Se non ci riesce, te lo dice con un colore:
+
+| Come appare | Cosa vuol dire | Cosa fare |
+|---|---|---|
+| ![Non trovato](img/d-non-trovato.png) | **Non trovato**: il file è stato spostato, rinominato o eliminato. Sotto vedi l'ultima posizione conosciuta. | Premi **Ricollega** e indica dove si trova adesso. Se non serve più, menu **⋯** → *Togli dal progetto*. |
+| ![Disco non collegato](img/d-offline.png) | **Disco non collegato**: il disco esterno o il NAS non è raggiungibile (spento, fuori casa). | Niente: appena torna disponibile, tutto riprende da solo. Nessun dato viene perso. |
+
+## 7. Preferiti e recenti
+
+Metti la **stella ☆** su progetti, aree, cartelle o file che usi spesso: li ritrovi nella pagina Inizio.
+
+![Preferiti](img/d-preferiti.png)
+
+Accanto, **Usati di recente** elenca i progetti visitati e i file aperti da ProjectLinks, dal più recente.
+
+## 8. Cercare
+
+Scrivi nella barra in alto e premi **Invio**. ProjectLinks cerca:
+
+- nei **nomi** di file e cartelle;
+- **dentro** PDF, Word, Excel, testi e codice;
+- nei nomi di progetti e clienti.
+
+![Risultati della ricerca](img/cerca.png)
+
+Le parole trovate sono evidenziate tra «virgolette». Con **Restringi la ricerca** scegli un progetto o un'area, un cliente, un'etichetta o un periodo di modifica. Dentro un progetto c'è anche una ricerca limitata a quel progetto.
+
+## 9. Preparare uno ZIP per il cliente
+
+Nella scheda **Consegna** di un progetto:
+
+1. spunta le cartelle e i file da includere;
+2. se vuoi, scrivi quali tipi includere (per esempio `*.pdf`) o escludere;
+3. premi **Controlla cosa verrà incluso** per vedere l'elenco;
+4. premi **Crea lo ZIP** e scegli dove salvarlo.
+
+![Consegna](img/consegna.png)
+
+Lo ZIP mantiene la struttura delle cartelle. File di compilazione, file temporanei e storia delle versioni non vengono mai inclusi. ProjectLinks non sovrascrive mai un file esistente: se il nome c'è già, te lo dice.
+
+## 10. Il backup sul NAS
+
+Il backup tiene sul NAS una **copia aggiornata** delle cartelle che scegli, più le **versioni vecchie** e i **file eliminati**, per poterli recuperare anche dopo settimane. Non cancella mai niente da solo.
+
+### Prima configurazione: due passi
+
+Vai in **Impostazioni → Backup**. I numeri ti guidano, e diventano una spunta verde quando il passo è fatto.
+
+![Impostazioni del backup](img/impostazioni-backup.png)
+
+**Passo 1 · Dove salvare il backup.** Scrivi la cartella del NAS o premi **Sfoglia…**. Se il NAS chiede nome utente e password, scrivili: la password la custodisce Windows, non il programma. Premi **Prova la connessione**, poi **Salva**.
+
+![Passo 1](img/d-passi-backup.png)
+
+**Passo 2 · Cartelle da salvare.** Premi **Aggiungi cartella** e scegli le cartelle principali dove tieni il lavoro, per esempio `E:\Lavoro`. Tutto quello che contengono finisce nel backup.
+
+Fatto. Il resto è già impostato con i valori consigliati.
+
+### Quando parte
+
+![Quando fare il backup](img/d-soglia.png)
+
+- **Backup automatico**: parte 15 minuti dopo le modifiche e almeno una volta al giorno. Se il NAS non è raggiungibile aspetta e riparte da solo.
+- **Protezione da cambiamenti sospetti**: se troppi file di una cartella cambiano tutti insieme (un virus che li cifra, una cancellazione per sbaglio) il backup **si ferma e chiede a te** prima di continuare. *Consigliato* va bene quasi sempre.
+
+### Cosa non salvare
+
+![Cosa non salvare](img/d-esclusioni.png)
+
+Le voci **spuntate** restano fuori dal backup. Sono file che i programmi ricreano da soli, come i programmi compilati o i file temporanei: salvarli occupa spazio senza servire. Per aggiungere un tipo di file o una cartella usa la riga **Aggiungi** in fondo. *Torna ai valori consigliati* rimette tutto come all'inizio.
+
+### La pagina Backup: controllare e recuperare
+
+![Pagina Backup](img/backup.png)
+
+In alto vedi lo stato: se il NAS è raggiungibile, quando è stato fatto l'ultimo backup e, per ogni cartella, quanti file sono nuovi, modificati o eliminati. **Esegui ora** fa partire subito un backup.
+
+Sotto, tre schede per recuperare i file:
+
+- **File eliminati**: i file che hai cancellato dal PC e che sono ancora sul NAS.
+- **Versioni di un file**: le versioni precedenti di un file, con la data.
+- **Ripristina tutto**: copia l'ultimo stato salvato sul NAS in una cartella nuova, per esempio su un PC nuovo.
+
+Il ripristino crea sempre **file nuovi**, accanto agli originali: non sovrascrive niente.
+
+## 11. Le altre impostazioni
+
+### Programmi
+
+![Impostazioni Programmi](img/impostazioni-programmi.png)
+
+- **Programmi per aprire i file**: premi *Trova VS Code e Visual Studio* oppure aggiungine uno a mano. Compaiono nel menu *Apri con*.
+- **Programma preferito per tipo**: per esempio *«Uno sketch Arduino si apre con Arduino IDE»*. Il pulsante **Apri** userà quel programma.
+- **Tipi di contenuto**: i gruppi in cui dividi le cartelle di un progetto. Aggiungi o togli quelli che ti servono.
+
+![Tipi di contenuto](img/d-tipi-contenuto.png)
+
+### Aspetto e avvio
+
+![Aspetto e avvio](img/impostazioni-aspetto.png)
+
+- **Tema**: *Come Windows*, *Chiaro* o *Scuro*. Basta un clic.
+- **Interruttori**: avviare ProjectLinks all'accensione del PC, tenerlo attivo vicino all'orologio, aggiungere la voce nel tasto destro di Esplora file.
+
+### Ricerca e dati
+
+![Ricerca e dati](img/impostazioni-dati.png)
+
+- **Cosa ignorare nella ricerca e negli ZIP**: come per il backup, le voci spuntate non compaiono nella ricerca.
+- **Copia dei dati di ProjectLinks**: ogni giorno il programma salva una copia del suo elenco di progetti e collegamenti. Non riguarda i tuoi file, che sono nel backup.
+- **Spazio occupato** e **Dove sono i dati**: per chi vuole sapere quanto spazio usa il programma o spostarne i dati.
+
+### Archivio
+
+I progetti conclusi si possono **archiviare** (menu **⋯** in alto nella pagina del progetto → *Archivia*): spariscono dagli elenchi ma restano intatti. Li ritrovi in **Impostazioni → Archivio** e li riporti tra gli attivi con un clic.
+
+## 12. Domande frequenti
+
+**Se tolgo un file da un progetto, lo cancello?**
+No. Togli solo il collegamento. Il file resta sul disco.
+
+**Ho spostato una cartella con Esplora file. Devo fare qualcosa?**
+Di solito no: ProjectLinks la ritrova da solo. Se la vedi in rosso come *non trovato*, premi **Ricollega**.
+
+**Il NAS è spento o sono fuori casa. Perdo qualcosa?**
+No. Le cartelle del NAS appaiono come *disco non collegato* e il backup aspetta. Quando il NAS torna raggiungibile, tutto riparte da solo.
+
+**Il backup si è fermato e mi chiede conferma. Che faccio?**
+Vuol dire che in una cartella sono cambiati molti file tutti insieme. Guarda l'elenco nella pagina Backup: se sei stato tu (per esempio hai riorganizzato una cartella), conferma. Se non te lo aspettavi, non confermare e controlla il PC.
+
+**Dove sono i miei dati?**
+L'elenco di progetti e collegamenti è sul tuo PC, in un piccolo database. I tuoi file restano dove li hai messi. Niente viene inviato su Internet.
+
+**Come chiudo davvero il programma?**
+Tasto destro sull'icona vicino all'orologio → **Esci**.
