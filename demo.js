@@ -1,182 +1,152 @@
-// Online demo of ProjectLinks: the saved pages are static, this script simulates what the app does.
-// Navigation (tabs, pages, searches) goes to the other saved pages; actions show what the real program would do.
-(() => {
-    const data = window.__demo || { tags: {}, searches: {}, words: [] };
+// Browser demo of ProjectLinks: profile choice, messages, and the small file browser that stands in for
+// Explorer, the Windows pickers and the programs that open files. The app itself is the real one (Blazor WebAssembly).
+window.demo = (() => {
+    const ASM = 'ProjectLinks.Demo';
+    let profile = null;
+    const $ = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const list = (path) => DotNet.invokeMethod(ASM, 'List', path);
+    const name = (p) => p.split('/').filter(Boolean).pop() || p;
+    const parent = (p) => p.split('/').filter(Boolean).slice(0, -1).join('/');
+    const icon = (folder) => folder
+        ? '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 3.5h4l1.5 1.5h7.5v8h-13z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
+        : '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+    const size = (b) => b < 1024 ? `${b} byte` : b < 1048576 ? `${(b / 1024).toFixed(1).replace('.', ',')} KB` : `${(b / 1048576).toFixed(1).replace('.', ',')} MB`;
 
-    // --- message at the bottom ---------------------------------------------------------------
+    // ---- start: choose a profile, then start Blazor ------------------------------------------------------------
+    const start = (p) => {
+        profile = p;
+        document.querySelectorAll('.demo-profile').forEach(b => b.disabled = true);
+        document.getElementById('demo-loading').hidden = false;
+        Blazor.start();
+    };
+    document.addEventListener('click', e => {
+        const b = e.target.closest('.demo-profile');
+        if (b) start(b.dataset.profile);
+    });
+    const fromUrl = new URLSearchParams(location.search).get('profilo');
+    if (fromUrl === 'tecnico' || fromUrl === 'consulente') addEventListener('DOMContentLoaded', () => start(fromUrl));
+
+    // ---- messages ----------------------------------------------------------------------------------------------
     let timer;
-    const toast = (text) => {
+    const toast = (html) => {
         let el = document.querySelector('.demo-toast');
-        if (!el) { el = document.createElement('div'); el.className = 'demo-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-        el.innerHTML = text;
+        if (!el) {
+            el = $('<div class="demo-toast" role="status"><div class="demo-toast-text"></div><button class="demo-x" aria-label="Chiudi">×</button></div>');
+            el.querySelector('button').onclick = () => el.classList.remove('show');
+            document.body.appendChild(el);
+        }
+        el.querySelector('.demo-toast-text').innerHTML = html;
         el.classList.add('show');
         clearTimeout(timer);
-        timer = setTimeout(() => el.classList.remove('show'), 5200);
-    };
-    const real = (what) => `<b>Simulazione.</b> Nel programma vero ${what}`;
-
-    // What each button would do: the first rule whose words start the button's text wins.
-    const RULES = [
-        ['Apri tutte le cartelle', 'si apre in Esplora file ogni cartella, una finestra ciascuna.'],
-        ['Apri le cartelle', 'si aprono in Esplora file le cartelle di questa sezione.'],
-        ['Apri in', 'tutto il progetto si apre nel programma scelto, per esempio VS Code con un workspace.'],
-        ['Apri con', 'l\'elemento si apre con il programma scelto.'],
-        ['Apri', 'il file o la cartella si apre con il programma associato (Esplora file, Word, il PDF…). I file restano dove sono.'],
-        ['Mostra in Esplora file', 'si apre Esplora file con l\'elemento selezionato.'],
-        ['Mostra le versioni', 'compare l\'elenco delle versioni salvate di questo file.'],
-        ['Tutte le versioni', 'compare l\'elenco delle versioni salvate di questo file.'],
-        ['Ricollega', 'indichi dove si trova adesso il file: il collegamento si aggiorna, il file non viene toccato.'],
-        ['Togli dal progetto', 'il collegamento sparisce da qui; il file resta esattamente dov\'è.'],
-        ['Togli da qui', 'l\'etichetta viene tolta da questo progetto.'],
-        ['Togli', 'l\'elemento viene tolto dall\'elenco; nessun file viene toccato.'],
-        ['Nota e sezione', 'scrivi un appunto e scegli in quale sezione mostrare l\'elemento.'],
-        ['Nuova sezione', 'scrivi il nome della sezione (per esempio «Estratti conto») e ci sposti cartelle e file.'],
-        ['Rinomina', 'cambi il nome; se scegli un nome già usato, i due si uniscono.'],
-        ['Sposta su', 'la sezione sale di un posto.'],
-        ['Sposta giù', 'la sezione scende di un posto.'],
-        ['Elimina la sezione', 'la sezione sparisce e il suo contenuto passa in «Altro».'],
-        ['Elimina l\'etichetta', 'l\'etichetta viene tolta da tutti i progetti; progetti e file restano.'],
-        ['Elimina da ProjectLinks', 'il progetto sparisce da ProjectLinks, dopo una conferma. I file sul disco non vengono toccati.'],
-        ['Elimina', 'chiede conferma e toglie l\'elemento da ProjectLinks; i tuoi file non vengono mai cancellati.'],
-        ['Archivia', 'il progetto passa nell\'archivio (Impostazioni → Archivio) e non occupa più la barra laterale.'],
-        ['Riporta', 'il progetto torna tra quelli attivi.'],
-        ['Aggiungi al backup', 'la cartella entra tra quelle salvate sul NAS al prossimo giro.'],
-        ['Aggiungi ai preferiti', 'l\'elemento compare tra i preferiti della pagina Inizio.'],
-        ['Aggiungi', 'scegli o trascini cartelle e file: vengono collegati, non copiati né spostati.'],
-        ['Scegli una cartella', 'si apre la finestra di Windows per scegliere una cartella.'],
-        ['Scegli dei file', 'si apre la finestra di Windows per scegliere dei file.'],
-        ['Scegli', 'si apre la finestra di Windows per scegliere una cartella.'],
-        ['Collega', 'gli elementi vengono collegati al progetto; i file restano dove sono.'],
-        ['Crea lo ZIP', 'si crea uno ZIP con la struttura delle cartelle, salvato dove scegli tu, senza mai sovrascrivere.'],
-        ['Controlla cosa verrà incluso', 'vedi quanti file e quanti MB andranno nello ZIP.'],
-        ['Crea', 'nasce il nuovo progetto o la nuova area, pronto per collegare le cartelle.'],
-        ['Salva', 'le modifiche vengono salvate nel database di ProjectLinks.'],
-        ['Esegui ora', 'parte subito un giro di backup: copia sul NAS solo ciò che è cambiato e sposta le versioni vecchie in «Versioni».'],
-        ['Continua il backup', 'confermi che i cambiamenti sono voluti e il backup di quella cartella riparte.'],
-        ['Annulla questo giro', 'il NAS resta com\'era; al prossimo giro la cartella viene ricontrollata.'],
-        ['Ripristina', 'il file viene ricreato con un nome nuovo, accanto all\'originale, con verifica dell\'hash. Nulla viene sovrascritto.'],
-        ['Controlla subito', 'ProjectLinks ricontrolla tutti i collegamenti e aggiorna la ricerca.'],
-        ['Cambia', 'scegli quando parte il backup: subito, dopo una pausa, ogni ora, una volta al giorno.'],
-        ['Prova', 'ProjectLinks prova a raggiungere la cartella di rete con le credenziali salvate in Windows.'],
-        ['Compatta', 'il database viene compattato e occupa meno spazio.'],
-    ];
-    const label = (el) => (el.getAttribute('aria-label') || el.textContent || el.title || '').replace(/\s+/g, ' ').trim();
-    const ruleFor = (text) => {
-        const t = text.toLowerCase();
-        const r = RULES.find(([w]) => t.startsWith(w.toLowerCase()));
-        return r ? r[1] : `«${text}» funziona sui dati di ProjectLinks. I tuoi file sono sempre e solo letti.`;
+        timer = setTimeout(() => el.classList.remove('show'), 7000);
     };
 
-    // --- twisties: sections and folders ----------------------------------------------------------
-    const toggleSection = (head) => {
-        const btn = head.querySelector('.twisty');
-        const closed = !btn.classList.contains('demo-closed');
-        btn.classList.toggle('demo-closed', closed);
-        for (let el = head.nextElementSibling; el && !el.matches('.section-head'); el = el.nextElementSibling) el.hidden = closed;
-    };
-    const toggleFolder = (li, force) => {
-        const sub = li.querySelector(':scope > ul.tree');
-        const btn = li.querySelector(':scope > .item > .twisty');
-        if (!sub || !btn) return false;
-        const closed = force ?? !sub.hidden;
-        sub.hidden = closed;
-        btn.classList.toggle('demo-closed', closed);
-        return true;
+    // A small chip in the top bar: which profile, and the way back to the choice. It never covers the page.
+    const chip = () => {
+        const bar = document.querySelector('.topbar');
+        if (!bar || bar.querySelector('.demo-chip')) return;
+        const label = profile === 'consulente' ? 'consulente ISO e formazione' : 'tecnico di automazione';
+        const c = $(`<a class="demo-chip" href="./" title="Torna alla scelta del profilo: i dati della demo ricominciano da capo">Demo: ${label} <span>cambia</span></a>`);
+        c.onclick = (e) => { e.preventDefault(); if (confirm('Tornare alla scelta del profilo? Le modifiche fatte nella demo si perdono.')) location.href = document.baseURI; };
+        bar.appendChild(c);
     };
 
-    // --- sidebar: filter by name and by tag --------------------------------------------------------
-    let tagFilter = null, nameFilter = '';
-    const projectOf = (row) => { const a = row.querySelector('a[href^="progetto-"]'); const m = a && a.getAttribute('href').match(/progetto-(\d+)/); return m ? Number(m[1]) : null; };
-    const applySide = () => {
-        document.querySelectorAll('.side-row').forEach(row => {
-            const id = projectOf(row);
-            const byTag = !tagFilter || (data.tags[tagFilter] || []).includes(id);
-            const byName = !nameFilter || row.textContent.toLowerCase().includes(nameFilter);
-            row.hidden = !(byTag && byName);
-        });
-        document.querySelectorAll('.side-tag').forEach(b => {
-            const on = b.textContent.trim() === tagFilter;
-            b.classList.toggle('on', on);
-            b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
+    // ---- file viewer: what "Apri" does with the program associated in Windows -----------------------------------
+    const MIME = { pdf: 'application/pdf', txt: 'text/plain', csv: 'text/plain', st: 'text/plain', c: 'text/plain', h: 'text/plain', cpp: 'text/plain',
+        cs: 'text/plain', ini: 'text/plain', sln: 'text/plain', ics: 'text/plain', 'code-workspace': 'text/plain', json: 'text/plain', md: 'text/plain' };
+    const openFile = (path) => {
+        let bytes = DotNet.invokeMethod(ASM, 'Read', path);
+        if (!bytes) { toast(`Il file non esiste più: ${esc(path)}`); return; }
+        if (typeof bytes === 'string') bytes = Uint8Array.from(atob(bytes), c => c.charCodeAt(0));
+        const ext = (path.split('.').pop() || '').toLowerCase();
+        const type = MIME[ext] || 'application/octet-stream';
+        const url = URL.createObjectURL(new Blob([bytes], { type }));
+        const viewer = type === 'application/pdf' ? `<iframe src="${url}" title="${esc(name(path))}"></iframe>`
+            : type === 'text/plain' ? `<pre>${esc(new TextDecoder().decode(bytes))}</pre>`
+            : `<div class="demo-nopreview"><p>Sul PC questo file si apre con il suo programma (${ext === 'docx' ? 'Word' : ext === 'zip' ? 'Esplora file' : 'il programma associato'}).</p><p>Nella demo puoi scaricarlo e aprirlo tu: è un file finto, creato adesso nel browser.</p></div>`;
+        dialog(`<div class="demo-win demo-viewer" role="dialog" aria-modal="true" aria-label="${esc(name(path))}">
+            <div class="demo-win-head">${icon(false)}<b>${esc(name(path))}</b><span class="demo-path">${esc(path)}</span>
+              <a class="btn small" href="${url}" download="${esc(name(path))}">Scarica</a><button class="demo-x" data-close aria-label="Chiudi">×</button></div>
+            <div class="demo-viewer-body">${viewer}</div></div>`, () => URL.revokeObjectURL(url));
     };
 
-    // --- search: saved result pages ------------------------------------------------------------------
-    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
-    const search = (q) => {
-        const key = norm(q);
-        if (!key) return;
-        const hit = Object.keys(data.searches).find(k => norm(k) === key) || Object.keys(data.searches).find(k => key.includes(norm(k)) || norm(k).includes(key));
-        if (hit) { location.href = data.searches[hit]; return; }
-        toast(`<b>Demo:</b> qui la ricerca conosce solo alcune parole. Prova con ${data.words.map(w => `<a href="${data.searches[w]}">${w}</a>`).join(', ')}. Nel programma vero cerca qualsiasi parola nei nomi e dentro PDF, Word, Excel e codice.`);
+    // ---- the file browser: Explorer and the Windows pickers -------------------------------------------------------
+    let layer = null;
+    const dialog = (html, onClose) => {
+        close();
+        layer = $(`<div class="demo-layer">${html}</div>`);
+        layer._onClose = onClose;
+        layer.addEventListener('click', e => { if (e.target === layer || e.target.closest('[data-close]')) close(); });
+        document.body.appendChild(layer);
+        layer.querySelector('button, a, input')?.focus();
+        return layer;
     };
+    const close = (result) => {
+        if (!layer) return;
+        const l = layer; layer = null;
+        l.remove();
+        l._onClose?.(result);
+    };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && layer) { e.stopPropagation(); close(); } }, true);
 
-    document.addEventListener('keydown', e => {
-        const input = e.target.closest && e.target.closest('input[type=search]');
-        if (!input || e.key !== 'Enter' || input.classList.contains('side-filter')) return;
-        e.preventDefault();
-        search(input.value);
-    });
-    document.addEventListener('input', e => {
-        if (e.target.matches('.side-filter')) { nameFilter = e.target.value.toLowerCase().trim(); applySide(); }
-    });
-
-    document.addEventListener('click', e => {
-        const el = e.target.closest('button, .menu-item, [role=menuitem]');
-        if (!el || el.tagName === 'A' || el.closest('summary') || el.matches('[data-copy]')) return;
-        const text = label(el);
-
-        if (el.matches('.side-tag')) { const t = el.textContent.replace(/\d+$/, '').trim(); tagFilter = tagFilter === t ? null : t; applySide(); return; }
-        if (el.matches('.twisty')) {
-            const head = el.closest('.section-head');
-            if (head) { toggleSection(head); return; }
-            const li = el.closest('li');
-            if (li && toggleFolder(li)) return;
-            toast(real('qui compare il contenuto della cartella, letto dal disco in quel momento.'));
-            return;
-        }
-        if (/^(Espandi tutto|Comprimi)/.test(text)) {
-            const open = text.startsWith('Espandi');
-            document.querySelectorAll('.tree > li').forEach(li => toggleFolder(li, !open));
-            el.lastChild.textContent = open ? ' Comprimi' : ' Espandi tutto';
-            return;
-        }
-        if (el.matches('.star')) {
-            const on = !el.classList.contains('on');
-            el.classList.toggle('on', on);
-            toast(real(on ? 'l\'elemento compare tra i preferiti della pagina Inizio.' : 'il preferito viene tolto, dopo una conferma.'));
-            return;
-        }
-        if (el.matches('.swatch')) {
-            el.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.toggle('on', s === el));
-            const group = el.closest('[aria-label^="Colore di "]');
-            if (group) {
-                // Project or area colour: shown at once on this page, like in the real program.
-                const name = group.getAttribute('aria-label').slice('Colore di '.length);
-                const color = el.style.getPropertyValue('--t');
-                document.querySelectorAll('.side-item, .page-head, .tile').forEach(x => {
-                    if ((x.matches('.page-head') && x.querySelector('h1')?.textContent.trim() === name) || x.title === name || x.querySelector('h2, h3')?.textContent.trim() === name)
-                        x.style.setProperty('--p', color);
-                });
-                toast(real('il colore viene salvato subito e si vede ovunque: barra laterale, pagina Inizio, ricerche.'));
+    // mode: explorer | files | folder | save
+    const browser = (mode, title, startPath, selected, defaultName) => new Promise(resolve => {
+        let path = startPath || '';
+        let done = false;
+        const picked = new Set();
+        const finish = (r) => { done = true; resolve(r); close(r); };
+        const win = dialog(`<div class="demo-win" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+            <div class="demo-win-head">${icon(true)}<b>${esc(title)}</b><button class="demo-x" data-close aria-label="Chiudi">×</button></div>
+            <nav class="demo-crumbs"></nav><ul class="demo-list" role="listbox"></ul>
+            <div class="demo-win-foot"></div></div>`, () => { if (!done) resolve(null); });
+        const crumbs = win.querySelector('.demo-crumbs'), ul = win.querySelector('.demo-list'), foot = win.querySelector('.demo-win-foot');
+        const draw = () => {
+            const parts = path.split('/').filter(Boolean);
+            crumbs.innerHTML = `<button data-go="">Questo PC</button>` + parts.map((p, i) => `<span>›</span><button data-go="/${esc(parts.slice(0, i + 1).join('/'))}">${esc(p)}</button>`).join('');
+            const items = list(path);
+            ul.innerHTML = (path ? `<li><button class="demo-row" data-go="${parent(path) ? '/' + esc(parent(path)) : ''}">${icon(true)}<span>..</span></button></li>` : '') +
+                (items.length ? items.map(i => `<li><button class="demo-row${i.path === selected ? ' sel' : ''}${picked.has(i.path) ? ' on' : ''}" data-path="${esc(i.path)}" data-folder="${i.folder}">
+                    ${mode === 'files' && !i.folder ? `<span class="demo-check">${picked.has(i.path) ? '✓' : ''}</span>` : ''}${icon(i.folder)}<span class="demo-name">${esc(i.name)}</span>
+                    <span class="demo-meta">${i.folder ? 'cartella' : size(i.size)}</span><span class="demo-meta">${esc(i.modified)}</span></button></li>`).join('')
+                    : '<li class="demo-empty">Cartella vuota</li>');
+            ul.querySelector('.sel')?.scrollIntoView({ block: 'center' });
+            foot.innerHTML = mode === 'explorer' ? `<span class="demo-hint">Esplora file simulato: clic su un file per aprirlo. Sul PC si apre la finestra vera di Windows.</span><button class="btn" data-close>Chiudi</button>`
+                : mode === 'files' ? `<span class="demo-hint">${picked.size ? `${picked.size} file scelti` : 'Clic sui file da scegliere'}</span><button class="btn" data-close>Annulla</button><button class="btn primary" data-ok ${picked.size ? '' : 'disabled'}>Apri</button>`
+                : mode === 'folder' ? `<span class="demo-hint">${path ? esc(path) : 'Entra nella cartella da scegliere'}</span><button class="btn" data-close>Annulla</button><button class="btn primary" data-ok ${path ? '' : 'disabled'}>Seleziona cartella</button>`
+                : `<label class="demo-save">Nome file <input value="${esc(defaultName || '')}" /></label><button class="btn" data-close>Annulla</button><button class="btn primary" data-ok ${path ? '' : 'disabled'}>Salva</button>`;
+        };
+        win.addEventListener('click', e => {
+            const go = e.target.closest('[data-go]');
+            if (go) { path = go.dataset.go; selected = null; draw(); return; }
+            const row = e.target.closest('[data-path]');
+            if (row) {
+                if (row.dataset.folder === 'true') { path = row.dataset.path; draw(); return; }
+                if (mode === 'explorer') { openFile(row.dataset.path); return; }
+                if (mode === 'files') { picked.has(row.dataset.path) ? picked.delete(row.dataset.path) : picked.add(row.dataset.path); draw(); }
+                if (mode === 'save') { win.querySelector('.demo-save input').value = name(row.dataset.path); }
                 return;
             }
-            toast(real('l\'etichetta prende questo colore ovunque: barra laterale, pagine e ricerca.'));
-            return;
-        }
-        if (el.closest('.searchbox') || /^Cerca$/.test(text)) {
-            const input = (el.closest('.searchbox, .panel, main') || document).querySelector('input[type=search]');
-            if (input) { search(input.value); return; }
-        }
-        if (el.matches('.tab') || el.closest('.choice')) return; // tabs are links; radio choices work by themselves
-        e.preventDefault();
-        toast(real(ruleFor(text)));
-    }, true);
-
-    // Typing in a field and pressing Enter on a form (tag input, new section) also shows what would happen.
-    document.addEventListener('keydown', e => {
-        if (e.key !== 'Enter' || !e.target.matches('input:not([type=search]), textarea') || e.target.matches('textarea')) return;
-        e.preventDefault();
-        toast(real(e.target.matches('.tag-input') ? `l'etichetta «${e.target.value}» viene aggiunta e si può cercare con un clic.` : 'il dato viene salvato.'));
+            if (e.target.closest('[data-ok]')) {
+                if (mode === 'files') finish([...picked]);
+                else if (mode === 'folder') finish([path]);
+                else { const n = win.querySelector('.demo-save input').value.trim(); if (n) finish([path + '/' + n]); }
+            }
+        });
+        draw();
     });
+
+    return {
+        profile: () => profile,
+        progress: (text) => { const p = document.getElementById('demo-progress'); if (p) p.textContent = text; },
+        ready: (theme) => {
+            window.plSetTheme?.(theme);
+            new MutationObserver(chip).observe(document.getElementById('app'), { childList: true, subtree: true });
+            chip();
+        },
+        toast,
+        openFile,
+        explorer: (path, selected) => { browser('explorer', 'Esplora file', path, selected); },
+        pick: (mode, title, defaultName) => browser(mode, title, mode === 'save' ? '/Desktop' : '', null, defaultName),
+    };
 })();

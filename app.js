@@ -1,3 +1,5 @@
+// Theme chosen in Impostazioni: "light", "dark" or "" (follow Windows).
+window.plSetTheme = (t) => { if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
 // Menus ("⋯", "Apri con"): close when clicking outside or after choosing an item.
 document.addEventListener('click', e => {
     document.querySelectorAll('details.menu[open]').forEach(menu => {
