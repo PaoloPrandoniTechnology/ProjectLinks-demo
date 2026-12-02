@@ -81,7 +81,10 @@ Per crearne uno:
 1. Premi **+ Nuovo progetto o area** nella colonna di sinistra.
 2. Scegli **Progetto** o **Area**.
 3. Scrivi il nome. Cliente e date sono facoltativi.
-4. Premi **Crea e aggiungi i file**.
+4. Se contiene documenti personali (estratti conto, buste paga), spunta **Dati riservati**: i file si cercheranno solo per nome e il loro contenuto non verrà letto.
+5. Premi **Crea e aggiungi i file**.
+
+Puoi cambiare idea più tardi: nella scheda **Dettagli** scegli di nuovo *Progetto* o *Area* e attivi o togli *Dati riservati*.
 
 ![Nuovo progetto o area](img/nuovo-progetto.png)
 
@@ -115,7 +118,10 @@ Poi scegli a quale progetto o area appartengono. La stessa cartella può stare i
 
 ### Al centro: cartelle e file
 
-Le cartelle sono raggruppate per **tipo di contenuto** (Codice, Documenti, Firmware, Schemi…).
+Le cartelle sono raggruppate per **sezione**. Le sezioni le crei tu con **Nuova sezione** e le chiami come vuoi: per esempio nell'area *Banca* una sezione *Estratti conto*. Puoi usare anche i tipi già pronti (Codice, Documenti, Firmware, Schemi…). Quello che non ha una sezione sta in **Altro**.
+
+- Per spostare una cartella in una sezione: menu **⋯** (o tasto destro) → *Sposta nella sezione*.
+- Il menu del titolo di una sezione permette di rinominarla, spostarla su o giù, aprire tutte le sue cartelle o eliminarla. Eliminare una sezione non toglie nulla: il contenuto passa in *Altro*.
 
 - Il pulsante **Apri** apre la cartella o il file.
 - La freccia **›** a sinistra mostra cosa c'è dentro. **Espandi tutto** apre tutte le cartelle insieme.
@@ -131,13 +137,22 @@ Ogni riga ha una sola azione principale, **Apri**. Le altre sono nel menu **⋯*
 
 - **Apri con**: scegli un programma diverso da quello solito.
 - **Mostra in Esplora file**: apre la cartella che contiene l'elemento.
-- **Nota e tipo di contenuto**: aggiungi un appunto o cambia il gruppo.
+- **Copia il percorso**: copia negli appunti dove si trova l'elemento.
+- **Nota e sezione** e **Sposta nella sezione**: aggiungi un appunto o cambia gruppo.
 - **Togli dal progetto**: toglie solo il collegamento. **Il file resta sul disco.**
+
+### Il tasto destro
+
+Il **tasto destro** del mouse su un progetto nella colonna di sinistra, su un riquadro della pagina Inizio, su una cartella, su una sezione, su un'etichetta o su una riga della pagina Backup apre il menu di quell'elemento, proprio dove hai cliccato. Nei campi di testo resta il solito menu di Windows (copia, incolla).
+
+### Lo stato del backup
+
+Accanto al nome vedi se le cartelle sono salvate: **Nel backup**, **N di M non nel backup** oppure **Backup non impostato**. Clicca l'indicazione per vedere cosa manca: per le cartelle non salvate c'è **Aggiungi al backup**.
 
 ### Le altre schede del progetto
 
 - **Consegna**: prepara uno ZIP per il cliente (sezione 9).
-- **Dettagli**: nome, cliente, date, note e stato (in corso, in pausa, concluso).
+- **Dettagli**: progetto o area, nome, cliente, date, note, stato, dati riservati ed etichette.
 - **Registro**: la storia dei collegamenti, per esempio quando un file è stato spostato e ritrovato.
 
 Le **aree** funzionano allo stesso modo:
@@ -174,6 +189,10 @@ Scrivi nella barra in alto e premi **Invio**. ProjectLinks cerca:
 - nei nomi di progetti e clienti.
 
 ![Risultati della ricerca](img/cerca.png)
+
+Le **etichette** (per esempio *fisco*, *2026*) collegano progetti e aree diversi. Le aggiungi in **Dettagli**; ognuna ha un colore. Un clic su un'etichetta mostra tutto ciò che la porta; nella colonna di sinistra le etichette filtrano l'elenco. Colore, nome ed eliminazione si gestiscono in **Impostazioni → Etichette**.
+
+I file delle aree con **dati riservati** si trovano solo per nome.
 
 Le parole trovate sono evidenziate tra «virgolette». Con **Restringi la ricerca** scegli un progetto o un'area, un cliente, un'etichetta o un periodo di modifica. Dentro un progetto c'è anche una ricerca limitata a quel progetto.
 
@@ -278,6 +297,10 @@ Gli elenchi seguono quello che c'è davvero sul NAS. Se cancelli a mano delle ve
 - **Cosa ignorare nella ricerca e negli ZIP**: come per il backup, le voci spuntate non compaiono nella ricerca.
 - **Copia dei dati di ProjectLinks**: ogni giorno il programma salva una copia del suo elenco di progetti e collegamenti. Non riguarda i tuoi file, che sono nel backup.
 - **Spazio occupato** e **Dove sono i dati**: per chi vuole sapere quanto spazio usa il programma o spostarne i dati.
+
+### Etichette
+
+Elenco di tutte le etichette con il numero di progetti e aree che le usano. Qui scegli il colore, rinomini un'etichetta (se scegli il nome di un'altra, le due si uniscono) o la elimini: progetti, aree e file restano come sono.
 
 ### Archivio
 
