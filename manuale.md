@@ -122,6 +122,9 @@ Le cartelle sono raggruppate per **sezione**. Le sezioni le crei tu con **Nuova 
 
 - Per spostare una cartella in una sezione: menu **⋯** (o tasto destro) → *Sposta nella sezione*.
 - Il menu del titolo di una sezione permette di rinominarla, spostarla su o giù, aprire tutte le sue cartelle o eliminarla. Eliminare una sezione non toglie nulla: il contenuto passa in *Altro*.
+- La freccia accanto al nome della sezione la chiude o la riapre.
+
+![Sezioni dell'area Banca](img/d-sezioni.png)
 
 - Il pulsante **Apri** apre la cartella o il file.
 - La freccia **›** a sinistra mostra cosa c'è dentro. **Espandi tutto** apre tutte le cartelle insieme.
@@ -145,14 +148,22 @@ Ogni riga ha una sola azione principale, **Apri**. Le altre sono nel menu **⋯*
 
 Il **tasto destro** del mouse su un progetto nella colonna di sinistra, su un riquadro della pagina Inizio, su una cartella, su una sezione, su un'etichetta o su una riga della pagina Backup apre il menu di quell'elemento, proprio dove hai cliccato. Nei campi di testo resta il solito menu di Windows (copia, incolla).
 
+![Menu del tasto destro su un'area](img/d-tasto-destro.png)
+
 ### Lo stato del backup
 
 Accanto al nome vedi se le cartelle sono salvate: **Nel backup**, **N di M non nel backup** oppure **Backup non impostato**. Clicca l'indicazione per vedere cosa manca: per le cartelle non salvate c'è **Aggiungi al backup**.
 
+![Stato del backup di un progetto](img/d-stato-backup.png)
+
+### Il colore
+
+Ogni progetto e area ha un colore, la sua «linguetta», che vedi nella barra laterale, nella pagina Inizio e nelle ricerche. Per cambiarlo: scheda **Dettagli** → **Colore**, oppure **tasto destro** sul progetto nella colonna di sinistra. Si salva subito.
+
 ### Le altre schede del progetto
 
 - **Consegna**: prepara uno ZIP per il cliente (sezione 9).
-- **Dettagli**: progetto o area, nome, cliente, date, note, stato, dati riservati ed etichette.
+- **Dettagli**: progetto o area, nome, cliente, date, note, stato, colore, dati riservati ed etichette.
 - **Registro**: la storia dei collegamenti, per esempio quando un file è stato spostato e ritrovato.
 
 Le **aree** funzionano allo stesso modo:
@@ -191,6 +202,8 @@ Scrivi nella barra in alto e premi **Invio**. ProjectLinks cerca:
 ![Risultati della ricerca](img/cerca.png)
 
 Le **etichette** (per esempio *fisco*, *2026*) collegano progetti e aree diversi. Le aggiungi in **Dettagli**; ognuna ha un colore. Un clic su un'etichetta mostra tutto ciò che la porta; nella colonna di sinistra le etichette filtrano l'elenco. Colore, nome ed eliminazione si gestiscono in **Impostazioni → Etichette**.
+
+![Filtro per etichetta nella colonna di sinistra](img/d-filtro-etichette.png)
 
 I file delle aree con **dati riservati** si trovano solo per nome.
 
@@ -301,6 +314,8 @@ Gli elenchi seguono quello che c'è davvero sul NAS. Se cancelli a mano delle ve
 ### Etichette
 
 Elenco di tutte le etichette con il numero di progetti e aree che le usano. Qui scegli il colore, rinomini un'etichetta (se scegli il nome di un'altra, le due si uniscono) o la elimini: progetti, aree e file restano come sono.
+
+![Impostazioni, etichette](img/d-etichette.png)
 
 ### Archivio
 

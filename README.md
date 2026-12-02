@@ -5,4 +5,4 @@ Pagine di [ProjectLinks](https://paoloprandonitechnology.github.io/ProjectLinks-
 - [Apri la demo](https://paoloprandonitechnology.github.io/ProjectLinks-demo/)
 - [Manuale illustrato](https://paoloprandonitechnology.github.io/ProjectLinks-demo/manuale.html), anche in [PDF](https://paoloprandonitechnology.github.io/ProjectLinks-demo/ProjectLinks-manuale.pdf)
 
-Aziende, clienti, importi e percorsi sono di fantasia. I pulsanti della demo non fanno nulla: il programma vero gira sul PC.
+Aziende, clienti, importi e percorsi sono di fantasia. Tutto si può aprire e provare; le azioni sono simulate e spiegano cosa farebbe il programma vero, che gira sul PC.
