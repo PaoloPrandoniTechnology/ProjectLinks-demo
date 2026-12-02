@@ -240,8 +240,13 @@ In alto vedi lo stato: se il NAS è raggiungibile, quando è stato fatto l'ultim
 Sotto, tre schede per recuperare i file:
 
 - **File eliminati**: i file che hai cancellato dal PC e che sono ancora sul NAS.
-- **Versioni di un file**: le versioni precedenti di un file, con la data.
+- **Versioni di un file**: l'elenco di tutti i file che hanno versioni precedenti, subito visibile. Puoi ordinarlo per *Modificati di recente* oppure *Per cartella e nome* (i file restano raggruppati per sottocartella), scegliere una sola cartella del backup e cercare per nome o percorso.
 - **Ripristina tutto**: copia l'ultimo stato salvato sul NAS in una cartella nuova, per esempio su un PC nuovo.
+
+Premi il pulsante con il numero di versioni di un file per vedere la versione attuale e tutte quelle precedenti, con la data. Per ognuna:
+
+- **Apri** mostra il contenuto nel programma di sempre, così puoi confrontare le versioni. Si apre una copia di sola lettura salvata nella cartella dell'app sul PC (`%LOCALAPPDATA%\ProjectLinks\anteprime`): il backup sul NAS non cambia mai.
+- **Ripristina…** riporta quella versione come file da usare.
 
 Il ripristino crea sempre **file nuovi**, accanto agli originali: non sovrascrive niente.
 
