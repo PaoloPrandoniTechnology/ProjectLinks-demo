@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ProjectLinks: i file del tuo lavoro in un posto solo</title>
-    <meta name="description" content="ProjectLinks raccoglie per cliente e per commessa i file sparsi tra PC, dischi e NAS: apertura con un clic, ricerca nei documenti, scadenze e backup sul NAS. Provalo nel browser." />
+    <meta name="description" content="ProjectLinks raccoglie per cliente e per commessa i file sparsi tra PC, dischi e NAS: apertura con un clic, ricerca nei documenti, scadenze, backup sul NAS e server MCP per gli assistenti AI. Provalo nel browser." />
     <script>
         // GitHub Pages serves the demo under /<repository>/; locally it is the site root.
         document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '" />');
@@ -19,6 +19,7 @@
         <main class="demo-start" id="demo-start">
             <header class="demo-hero" id="prova">
                 <div class="demo-brand"><img src="favicon.svg" alt="" width="36" height="36" /><span>ProjectLinks</span></div>
+                <a class="demo-badge" href="#ai"><span>Novità</span> Server MCP integrato: lo guida anche il tuo assistente AI</a>
                 <h1 class="demo-claim">Tutti i file del tuo lavoro, in un posto solo.</h1>
                 <p class="demo-lead">ProjectLinks raccoglie per cliente e per commessa le cartelle sparse tra PC, dischi e NAS: le apri con un clic e ci cerchi dentro. Il backup le protegge, le scadenze ti ricordano cosa salvare. Senza spostare niente.</p>
                 <p class="demo-cta-title">Provalo subito nel browser: scegli un esempio</p>
@@ -44,6 +45,28 @@
                     <a class="demo-guide" href="ProjectLinks-manuale.pdf"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3 M8 7v5 M5.8 9.8 8 12l2.2-2.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Guida in PDF</a>
                 </p>
             </header>
+
+            <section class="demo-ai" id="ai">
+                <div class="demo-ai-head">
+                    <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M7 7h10v10H7z M10 10.5h.01 M14 10.5h.01 M10 14h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <div>
+                        <p class="demo-ai-kicker">Pronto per l'intelligenza artificiale</p>
+                        <h2>Server MCP integrato: il tuo assistente AI lavora sui tuoi file in autonomia</h2>
+                    </div>
+                </div>
+                <p class="demo-ai-lead">ProjectLinks include un server <b>MCP</b> (Model Context Protocol), lo standard con cui gli assistenti AI come <b>Claude</b> si collegano ai programmi. Colleghi l'assistente una volta e lui conosce i tuoi progetti, trova i documenti, controlla scadenze e backup. Tu chiedi in italiano, lui risponde e agisce.</p>
+                <ul class="demo-ai-asks" aria-label="Esempi di richieste">
+                    <li>«Trova l'offerta per Meccanica Rossi di marzo»</li>
+                    <li>«Cosa scade questa settimana?»</li>
+                    <li>«Il backup di stanotte è andato a buon fine?»</li>
+                    <li>«In quali documenti si parla di taratura?»</li>
+                </ul>
+                <ul class="demo-ai-points">
+                    <li><b>Conosce tutto il tuo lavoro</b><span>Progetti, aree, cartelle e file, con la ricerca nei nomi e dentro i documenti.</span></li>
+                    <li><b>Tiene d'occhio il backoffice</b><span>Legge scadenze, promemoria e stato del backup, e ti dice cosa manca.</span></li>
+                    <li><b>Sicuro per costruzione</b><span>Gira solo sul tuo PC, non modifica né cancella i tuoi file e non vede il contenuto dei dati riservati.</span></li>
+                </ul>
+            </section>
 
             <section class="demo-why">
                 <h2 class="demo-section">Perché usare ProjectLinks</h2>

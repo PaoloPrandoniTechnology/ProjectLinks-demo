@@ -108,3 +108,23 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font); margi
 
 #blazor-error-ui { position: fixed; left: 16px; bottom: 16px; z-index: 1001; background: var(--missing-soft); color: var(--missing); border: 1px solid var(--missing); padding: 10px 14px; border-radius: var(--r-panel); }
 #blazor-error-ui:not([hidden]) { display: block; }
+
+/* AI / MCP: highlighted at the top of the page (badge) and in its own band right after the demo buttons. */
+.demo-start .demo-badge { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; margin: 0 0 18px; padding: 5px 14px 5px 5px; border-radius: 999px;
+  border: 1.5px solid var(--accent); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; background: var(--surface); }
+.demo-badge span { background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 3px 10px; font-size: 13px; }
+.demo-badge:hover { filter: brightness(1.05); }
+.demo-ai { margin-top: 48px; padding: 32px; border-radius: var(--r-panel); color: #fff;
+  background: linear-gradient(135deg, #2f63b7, #142a52); }  /* fixed colours: white text stays readable in both themes */
+.demo-ai-head { display: flex; gap: 16px; align-items: flex-start; }
+.demo-ai-head svg { flex: none; }
+.demo-ai-kicker { margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+.demo-start .demo-ai h2 { font: 700 clamp(24px, 4.2vw, 34px)/1.15 var(--font-display); margin: 0; color: inherit; }
+.demo-ai-lead { font-size: 18px; line-height: 1.55; margin: 18px 0 20px; max-width: 70ch; }
+.demo-ai-asks { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.demo-ai-asks li { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 7px 14px; font-size: 15.5px; }
+.demo-ai-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 24px; }
+.demo-ai-points li { display: flex; flex-direction: column; gap: 4px; padding-left: 14px; border-left: 3px solid rgba(255,255,255,.6); }
+.demo-ai-points b { font: 600 18px/1.3 var(--font-display); }
+.demo-ai-points span { font-size: 16px; line-height: 1.5; opacity: .92; }
+@media (max-width: 480px) { .demo-ai { padding: 22px 16px; } }
