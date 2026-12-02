@@ -379,8 +379,14 @@ details.fold > summary .icon { transition: transform .15s; }
 .choice { display: flex; gap: 8px; flex-wrap: wrap; }
 .choice label { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
 .choice label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.choice.timing { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.choice.timing label { align-items: flex-start; }
+.choice.timing label input { margin-top: 3px; }
+.inline-field { flex-direction: row !important; align-items: center; gap: 10px !important; margin-top: 10px; }
+.inline-field select { width: auto; }
 .choice label .hint { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
 .setting { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.setting:first-child { padding-top: 0; border-top: 0; }
 .setting-title { font-weight: 600; }
 .step { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
         border: 1.5px solid var(--accent); color: var(--accent); font-size: 12.5px; font-weight: 600; }

@@ -212,7 +212,17 @@ Fatto. Il resto è già impostato con i valori consigliati.
 
 ![Quando fare il backup](img/d-soglia.png)
 
-- **Backup automatico**: parte 15 minuti dopo le modifiche e almeno una volta al giorno. Se il NAS non è raggiungibile aspetta e riparte da solo.
+- **Quando parte**: scegli tu.
+
+  | Scelta | Quando parte | Adatta a |
+  |---|---|---|
+  | **Subito, a ogni modifica** | Pochi secondi dopo che salvi un file. | Chi vuole il NAS sempre aggiornato al minuto. |
+  | **Dopo una pausa** (consigliato) | 15 minuti dopo l'ultima modifica, al massimo una volta all'ora. | L'uso di tutti i giorni: un file salvato di continuo viene copiato una volta sola. |
+  | **Ogni ora** | Una volta all'ora, se qualcosa è cambiato. | Cartelle molto grandi o NAS lento. |
+  | **Una volta al giorno** | All'ora che scegli; se il PC era spento, appena si riaccende. | Un giro solo, per esempio in pausa pranzo. |
+  | **Solo a mano** | Quando premi **Esegui ora** nella pagina Backup. | Chi preferisce decidere ogni volta. |
+
+  Con le scelte automatiche il backup parte anche appena il NAS torna raggiungibile, e se non è partito da un giorno lo recupera. Se il NAS non risponde aspetta e riparte da solo. Le modifiche ai file esclusi (vedi *Cosa non salvare*) non lo fanno partire.
 - **Protezione da cambiamenti sospetti**: se troppi file di una cartella cambiano tutti insieme (un virus che li cifra, una cancellazione per sbaglio) il backup **si ferma e chiede a te** prima di continuare. *Consigliato* va bene quasi sempre.
 
 ### Cosa non salvare
