@@ -131,12 +131,9 @@ html.left-dock .panel-left, html.right-dock .panel-right { display: flex; }
 html.left-float .panel-left, html.right-float .panel-right { display: flex; position: absolute; top: 0; bottom: 0; z-index: 45; box-shadow: var(--shadow-menu); }
 html.left-float .panel-left { left: 0; }
 html.right-float .panel-right { right: 0; }
-.statusbar { display: none; }
-html.bottom-dock .statusbar { display: flex; }
-html.bottom-float .statusbar { display: flex; position: absolute; left: 0; right: 0; bottom: 0; z-index: 44; transform: translateY(calc(100% - 4px)); transition: transform .15s ease .3s; }
-html.bottom-float .statusbar:hover, html.bottom-float .statusbar:focus-within { transform: none; transition-delay: 0s; }
+.statusbar { display: flex; } /* always there: it says what runs in the background */
 .pin-btn .icon { transform: rotate(45deg); opacity: .7; }
-html.left-pin [data-panel-pin="left"] .icon, html.right-pin [data-panel-pin="right"] .icon, html.bottom-pin [data-panel-pin="bottom"] .icon { transform: none; opacity: 1; color: var(--accent); }
+html.left-pin [data-panel-pin="left"] .icon, html.right-pin [data-panel-pin="right"] .icon { transform: none; opacity: 1; color: var(--accent); }
 .panel-resizer { position: absolute; top: 0; right: -4px; width: 8px; height: 100%; cursor: col-resize; z-index: 5; }
 .panel-resizer.left { right: auto; left: -4px; }
 .panel-resizer:hover, .panel-resizer:focus-visible, .resizing .panel-resizer { background: linear-gradient(to right, transparent 3px, var(--accent) 3px, var(--accent) 5px, transparent 5px); outline: none; }
@@ -208,7 +205,8 @@ a.sb-item:hover, button.sb-item:hover:not(:disabled) { background: var(--hover);
 .timer-switch > summary { gap: 4px; }
 .timer-switch .menu-list { min-width: 260px; }
 .timer-kinds { padding: 4px 8px 6px; }
-.timer-kinds select { width: 100%; min-height: 30px; padding: 4px 8px; font-size: 13px; }
+.timer-kinds select, .timer-kinds input { width: 100%; min-height: 30px; padding: 4px 8px; font-size: 13px; }
+.timer-choices { max-height: 320px; overflow-y: auto; } /* all the projects can be long */
 
 /* Oggi panel */
 .today { display: flex; flex-direction: column; gap: 4px; }
@@ -663,6 +661,21 @@ a.stat:hover { border-color: var(--accent); }
 .chart .legend li { display: flex; align-items: center; gap: 8px; }
 .chart .legend strong { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .chart .legend .sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+/* Hours over time: stacked columns, billable at the bottom, the target as a dash. */
+.vbars { display: flex; gap: 2px; height: 170px; align-items: stretch; }
+.vb { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; cursor: default; }
+.vb-plot { flex: 1; position: relative; border-bottom: 1px solid var(--line-strong); }
+.vb-stack { position: absolute; bottom: 0; left: 15%; right: 15%; max-width: 34px; margin: 0 auto; display: flex; flex-direction: column; gap: 2px; }
+.vb-stack span { min-height: 2px; }
+.vb-stack span:first-child { border-radius: 4px 4px 0 0; }
+.vb-bill { background: var(--accent); }
+.vb-other { background: var(--faint); }
+.vb-target { position: absolute; left: 6%; right: 6%; border-top: 2px dashed var(--ink-2); opacity: .55; pointer-events: none; }
+.vb:hover .vb-plot { background: var(--hover); }
+.vb.current .vb-label { color: var(--ink); font-weight: 600; }
+.vb-label { font-size: 10.5px; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.chart .legend.inline { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.chart .legend .vb-target-sw { height: 0; border-top: 2px dashed var(--ink-2); border-radius: 0; }
 
 /* Coloured tags: the colour marks identity only; text stays in text colours. */
 .tag.c { background: color-mix(in srgb, var(--t) 12%, var(--surface)); border-color: color-mix(in srgb, var(--t) 45%, var(--line)); }
@@ -868,11 +881,13 @@ details.collapsible > summary .count { margin-left: auto; font-size: 12px; color
 .hours-sheet td, .hours-sheet th { padding: 4px 4px; vertical-align: middle; }
 .hours-sheet input, .hours-sheet select { width: 100%; min-width: 0; height: 30px; min-height: 30px; padding: 2px 6px; font-size: 13px; }
 .hours-wrap { overflow-x: auto; }
-.hours-sheet { min-width: 780px; }
+.hours-sheet { min-width: 830px; }
 .hours-sheet td:nth-child(1) { width: 190px; }
 .hours-sheet td:nth-child(2) { width: 140px; }
 .hours-sheet td:nth-child(6) { min-width: 120px; }
-.hours-sheet .t { width: 60px; }
+.hours-sheet .t { width: 78px; } /* room for 10:30 and the arrow of the list of times */
+.hours-sheet input[list]::-webkit-calendar-picker-indicator { margin: 0; }
+.hours-sheet input[list] { padding-right: 2px; }
 .hours-sheet .n { width: 58px; }
 .hours-sheet input[type=checkbox] { width: auto; height: auto; min-height: 0; }
 .hours-sheet tr.draft td { background: var(--accent-soft); }
@@ -921,4 +936,26 @@ details.collapsible > summary .count { margin-left: auto; font-size: 12px; color
 .kanban-card .name { font-weight: 600; display: flex; align-items: center; gap: 6px; }
 .kanban-card .name .tab-mark { display: none; }
 .kanban-move { height: 26px; min-height: 26px; font-size: 12px; padding: 1px 6px; margin-top: 2px; }
+.cal-e.appt.awaited { border-left-style: dashed; font-style: italic; } /* prepared here, not yet read back from Google */
 .cal-e.appt { background: color-mix(in srgb, #3b82f6 14%, var(--surface)); border-color: color-mix(in srgb, #3b82f6 40%, var(--line)); color: var(--ink-2); cursor: default; }
+
+/* The Projects button shows or hides a panel, unlike the page icons below it: set apart, lit while the panel is out. */
+.act-sep { height: 1px; margin: 2px 10px 4px; background: var(--line); }
+html.left-dock .act-panel, html.left-float .act-panel { color: var(--accent); }
+html.left-dock .act-panel .icon, html.left-float .act-panel .icon { fill: color-mix(in srgb, var(--accent) 14%, transparent); }
+.statusbar .progress.compact { width: 110px; margin: 0 0 0 6px; }
+/* Impostazioni → Telefono: QR codes on white, so any phone camera reads them in the dark theme too. */
+.phone-qr-row { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.phone-qr { flex: none; background: #fff; border-radius: 10px; border: 1px solid var(--line); line-height: 0; }
+.phone-qr svg { display: block; } /* drawn at whole pixels: never scaled */
+.modal-back.solid { background: var(--bg); } /* nothing behind may show, e.g. another QR */
+.modal:focus { outline: none; } /* focused only so Esc reaches it */
+.phone-qr.center { align-self: center; }
+.phone-code { font-size: 20px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+
+/* Impostazioni → Elenchi (ADR 0028): one row per entry, its buttons at the end. */
+.list-editor { display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
+.list-editor-row { display: flex; gap: 4px; align-items: center; }
+.list-editor-row input:not([type=color]) { flex: 1; min-width: 0; }
+.list-editor .row input { flex: 1; min-width: 0; }
+.swatch-input { width: 38px; height: 32px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; flex: none; }

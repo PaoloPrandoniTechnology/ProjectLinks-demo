@@ -4,24 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ProjectLinks: i file del tuo lavoro in un posto solo</title>
-    <meta name="description" content="ProjectLinks raccoglie per cliente e per commessa i file sparsi tra PC, dischi e NAS: apertura con un clic, ricerca nei documenti, scadenze, backup sul NAS e server MCP per gli assistenti AI. Provalo nel browser." />
+    <meta name="description" content="ProjectLinks raccoglie per cliente e per commessa i file sparsi tra PC, dischi e NAS: apertura con un clic, ricerca nei documenti, ore e fatture, scadenze, app per il telefono, backup sul NAS e server MCP per gli assistenti AI. Provalo nel browser." />
     <script>
         // GitHub Pages serves the demo under /<repository>/; locally it is the site root.
         document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '" />');
     </script>
-    <script src="layout.js"></script>
+    <script src="layout.js?v=202612031528"></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="app.css" />
-    <link rel="stylesheet" href="demo.css" />
+    <link rel="stylesheet" href="app.css?v=202612031528" />
+    <link rel="stylesheet" href="demo.css?v=202612031528" />
 </head>
 <body>
     <div id="app">
         <main class="demo-start" id="demo-start">
             <header class="demo-hero" id="prova">
                 <div class="demo-brand"><img src="favicon.svg" alt="" width="36" height="36" /><span>ProjectLinks</span></div>
-                <a class="demo-badge" href="#ai"><span>Novità</span> Server MCP integrato: lo guida anche il tuo assistente AI</a>
+                <a class="demo-badge" href="#lavoro"><span>Novità</span> Ore, offerte e fatture, e l'app per il telefono</a>
                 <h1 class="demo-claim">Tutti i file del tuo lavoro, in un posto solo.</h1>
-                <p class="demo-lead">ProjectLinks raccoglie per cliente e per commessa le cartelle sparse tra PC, dischi e NAS: le apri con un clic e ci cerchi dentro. Il backup le protegge, le scadenze ti ricordano cosa salvare. Senza spostare niente.</p>
+                <p class="demo-lead">ProjectLinks raccoglie per cliente e per commessa le cartelle sparse tra PC, dischi e NAS: le apri con un clic e ci cerchi dentro. Tieni le ore, le offerte e le fatture di ogni commessa, anche dal telefono. Il backup protegge tutto, le scadenze ti ricordano cosa fare. Senza spostare niente.</p>
                 <p class="demo-cta-title">Provalo subito nel browser: scegli un esempio</p>
                 <div class="demo-profiles">
                     <button class="demo-profile" data-profile="tecnico">
@@ -59,11 +59,13 @@
                     <li>«Trova l'offerta per Meccanica Rossi di marzo»</li>
                     <li>«Cosa scade questa settimana?»</li>
                     <li>«Il backup di stanotte è andato a buon fine?»</li>
+                    <li>«Segna 2 ore di collaudo sul quadro della linea 3»</li>
+                    <li>«Quali fatture aspettano ancora di essere pagate?»</li>
                     <li>«In quali documenti si parla di taratura?»</li>
                 </ul>
                 <ul class="demo-ai-points">
                     <li><b>Conosce tutto il tuo lavoro</b><span>Progetti, aree, cartelle e file, con la ricerca nei nomi e dentro i documenti.</span></li>
-                    <li><b>Tiene d'occhio il backoffice</b><span>Legge scadenze, promemoria e stato del backup, e ti dice cosa manca.</span></li>
+                    <li><b>Tiene d'occhio il backoffice</b><span>Legge scadenze, ore, offerte, fatture e stato del backup, e ti dice cosa manca. Scrive le ore e le note nel diario.</span></li>
                     <li><b>Sicuro per costruzione</b><span>Gira solo sul tuo PC, non modifica né cancella i tuoi file e non vede il contenuto dei dati riservati.</span></li>
                 </ul>
             </section>
@@ -104,6 +106,44 @@
                     </ul>
                 </div>
 
+                <div class="demo-backup" id="lavoro">
+                    <div class="demo-backup-head">
+                        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                        <div>
+                            <h3>Ore, offerte e fatture di ogni commessa</h3>
+                            <p>Sai sempre quanto hai lavorato, cosa fatturare e chi deve ancora pagare.</p>
+                        </div>
+                    </div>
+                    <ul>
+                        <li><b>Le ore senza fatica</b><span>Cronometro sempre in vista, foglio della giornata e della settimana, ore proposte dai file che hai salvato e dagli appuntamenti di Google Calendar.</span></li>
+                        <li><b>Grafici dell'andamento</b><span>Ore fatturabili e interne settimana per settimana, confrontate con il tuo obiettivo.</span></li>
+                        <li><b>Offerte e fatture in ordine</b><span>Numerazione automatica, incassi, solleciti, statistiche delle offerte e stima del regime forfettario.</span></li>
+                        <li><b>Commesse per fase</b><span>Dall'offerta alla consegna, con ore previste, calcolo dei prezzi, licenze in scadenza e revisione della settimana.</span></li>
+                    </ul>
+                </div>
+
+                <div class="demo-backup" id="telefono">
+                    <div class="demo-backup-head">
+                        <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M7 2.5h10v19H7z M11 18.5h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                        <div>
+                            <h3>L'app per il telefono Android</h3>
+                            <p>Il cronometro e le note sempre in tasca, collegati al tuo PC.</p>
+                        </div>
+                    </div>
+                    <div class="demo-phones">
+                        <img src="img/tel-ore.png" alt="Le ore della giornata sul telefono" loading="lazy" />
+                        <img src="img/tel-promemoria.png" alt="Promemoria e scadenze sul telefono" loading="lazy" />
+                        <img src="img/tel-agenda.png" alt="Gli appuntamenti sul telefono" loading="lazy" />
+                        <img src="img/tel-foto.png" alt="Le foto nelle cartelle del progetto" loading="lazy" />
+                    </div>
+                    <ul>
+                        <li><b>Cronometro e ore</b><span>Avvii, metti in pausa o cambi commessa ovunque tu sia: le ore arrivano sul PC.</span></li>
+                        <li><b>Foto dal cantiere</b><span>Le foto vanno direttamente nella cartella giusta del progetto, come file nuovi.</span></li>
+                        <li><b>Promemoria, scadenze e agenda</b><span>Le cose da fare e gli appuntamenti della giornata, anche senza rete: si sincronizzano dopo.</span></li>
+                        <li><b>Solo a casa tua</b><span>Parla con il PC solo dal Wi-Fi di casa, con connessione cifrata e abbinamento con un QR. Nessun cloud.</span></li>
+                    </ul>
+                </div>
+
                 <ul class="demo-benefits">
                     <li><b>Un clic, tutta la commessa</b><span>Apri insieme tutte le cartelle di un lavoro, ovunque si trovino.</span></li>
                     <li><b>Trovi tutto in pochi secondi</b><span>Cerca per nome, cliente o parola scritta dentro PDF, Word ed Excel.</span></li>
@@ -119,15 +159,15 @@
                 <ol class="demo-steps">
                     <li><b>Crea un progetto</b><span>Una commessa, un cliente, o un'area fissa come Amministrazione.</span></li>
                     <li><b>Collega le cartelle</b><span>Trascinale da Esplora file: restano dove sono, su PC, dischi o NAS.</span></li>
-                    <li><b>Lavora tranquillo</b><span>Apri e cerca i file. Backup e promemoria pensano al resto.</span></li>
+                    <li><b>Lavora tranquillo</b><span>Apri e cerca i file, segna le ore. Backup e promemoria pensano al resto.</span></li>
                 </ol>
                 <p class="demo-end"><a class="demo-guide main" href="#prova">Prova la demo <span aria-hidden="true">↑</span></a></p>
             </section>
         </main>
     </div>
     <div id="blazor-error-ui" hidden>Qualcosa non ha funzionato. <a href="">Ricomincia</a></div>
-    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
-    <script src="app.js"></script>
-    <script src="demo.js"></script>
+    <script src="_framework/blazor.webassembly.js?v=202612031528" autostart="false"></script>
+    <script src="app.js?v=202612031528"></script>
+    <script src="demo.js?v=202612031528"></script>
 </body>
 </html>

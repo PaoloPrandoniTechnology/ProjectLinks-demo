@@ -3,7 +3,7 @@ window.plSetTheme = (t) => { if (t === 'light' || t === 'dark') document.documen
 // Menus ("⋯", "Apri con"): close when clicking outside or after choosing an item.
 document.addEventListener('click', e => {
     document.querySelectorAll('details.menu[open]').forEach(menu => {
-        if (!menu.contains(e.target) || e.target.closest('.menu-item')) menu.removeAttribute('open');
+        if (!menu.contains(e.target) || e.target.closest('.menu-item:not(.keep-open)')) menu.removeAttribute('open');
     });
 });
 document.addEventListener('keydown', e => {

@@ -17,7 +17,7 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <p>Guida per iniziare, anche se non hai mai usato il programma. Le immagini vengono da una demo con <strong>dati inventati</strong>: aziende, clienti e importi non esistono.</p>
 <p>Da stampare o tenere sul PC: c'è anche la <strong><a href="ProjectLinks-manuale.pdf">versione PDF</a></strong>.</p>
 <blockquote>
-<p><strong>In una frase.</strong> ProjectLinks raccoglie in un posto solo le cartelle e i file di ogni lavoro, anche se sono sparsi su dischi diversi o sul NAS. Li apri con un clic, li cerchi anche dentro i documenti e ne tiene una copia di sicurezza sul NAS.</p>
+<p><strong>In una frase.</strong> ProjectLinks raccoglie in un posto solo le cartelle e i file di ogni lavoro, anche se sono sparsi su dischi diversi o sul NAS. Li apri con un clic, li cerchi anche dentro i documenti e ne tiene una copia di sicurezza sul NAS. Tiene anche le ore, le offerte, le fatture e le scadenze di ogni lavoro, e con l'app Android hai il cronometro e i promemoria in tasca.</p>
 <p><strong>Non tocca i tuoi file.</strong> Non li sposta, non li rinomina, non li cancella. Ricorda solo dove si trovano.</p>
 </blockquote>
 <h2 id="indice">Indice</h2>
@@ -34,8 +34,10 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <li><a href="#10-il-backup-sul-nas">Il backup sul NAS</a></li>
 <li><a href="#11-le-altre-impostazioni">Le altre impostazioni</a></li>
 <li><a href="#12-scadenze-e-promemoria">Scadenze e promemoria</a></li>
-<li><a href="#13-assistenti-ai-mcp">Assistenti AI (MCP)</a></li>
-<li><a href="#14-domande-frequenti">Domande frequenti</a></li>
+<li><a href="#13-ore-offerte-e-fatture">Ore, offerte e fatture</a></li>
+<li><a href="#14-assistenti-ai-mcp">Assistenti AI (MCP)</a></li>
+<li><a href="#15-lapp-sul-telefono">L'app sul telefono</a></li>
+<li><a href="#16-domande-frequenti">Domande frequenti</a></li>
 </ol>
 <hr />
 <h2 id="1-aprire-il-programma">1. Aprire il programma</h2>
@@ -47,7 +49,7 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 </ul>
 <p>Se apri ProjectLinks quando è già aperto, ritrovi la stessa finestra: non se ne aprono due.</p>
 <h2 id="2-la-finestra-in-breve">2. La finestra in breve</h2>
-<p><img alt="La pagina Inizio" src="img/inizio.png" /></p>
+<p><img alt="La pagina Oggi" src="img/inizio.png" /></p>
 <p>La finestra è fatta così:</p>
 <table>
 <thead>
@@ -60,7 +62,7 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <tbody>
 <tr>
 <td><strong>Tutto a sinistra</strong></td>
-<td>La colonna delle icone: <strong>Oggi</strong>, <strong>Progetti</strong>, <strong>Ore</strong>, <strong>Lavoro</strong>, <strong>Scadenze</strong>, <strong>Cerca</strong>, poi in basso <strong>Backup</strong> e <strong>Impostazioni</strong>.</td>
+<td>La colonna delle icone: in cima <strong>Progetti</strong>, che apre e chiude il pannello dei progetti; sotto le pagine <strong>Oggi</strong>, <strong>Ore</strong>, <strong>Lavoro</strong>, <strong>Scadenze</strong>, <strong>Cerca</strong>, poi in basso <strong>Backup</strong> e <strong>Impostazioni</strong>.</td>
 <td></td>
 </tr>
 <tr>
@@ -84,13 +86,21 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <td></td>
 </tr>
 <tr>
+<td><strong>Cronometro</strong>, in alto</td>
+<td>Sempre in vista: mostra su cosa stai lavorando e da quanto. Lo metti in pausa, lo fermi o lo sposti su un altro progetto, cliente o area con la freccia.</td>
+<td><img alt="Cronometro" src="img/d-cronometro.png" /></td>
+</tr>
+<tr>
 <td><strong>In basso</strong></td>
-<td>La barra di stato: backup, controllo dei file, ore di oggi.</td>
+<td>La barra di stato, sempre visibile: backup (con la barra di avanzamento mentre è in corso), controllo dei file, ore di oggi.</td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Più spazio alla pagina.</strong> I due pannelli si possono <strong>fissare</strong> (restano aperti accanto alla pagina) oppure lasciare <strong>mobili</strong> (si aprono sopra la pagina e si chiudono da soli quando clicchi fuori): usa la puntina in alto nel pannello (<em>Fissa o sgancia</em>). I tre pulsanti in alto a destra mostrano o nascondono il pannello Progetti, la barra di stato e il pannello Oggi. Il programma si ricorda la scelta.</p>
+<p>Scrivendo nella casella in alto compaiono subito progetti, azioni e ricerca: frecce per scegliere, <strong>Invio</strong> per confermare. Il menu <strong>+ Nuovo</strong> raccoglie tutto quello che puoi creare.</p>
+<p><img alt="Cerca o comando" src="img/d-cerca-comando.png" /></p>
+<p><img alt="Menu Nuovo" src="img/d-nuovo.png" /></p>
+<p><strong>Più spazio alla pagina.</strong> I due pannelli si possono <strong>fissare</strong> (restano aperti accanto alla pagina) oppure lasciare <strong>mobili</strong> (si aprono sopra la pagina e si chiudono da soli quando clicchi fuori): usa la puntina in alto nel pannello (<em>Fissa o sgancia</em>). I pulsanti in alto a destra mostrano o nascondono il pannello Progetti e il pannello Oggi; il pannello Progetti si apre e si chiude anche con il primo pulsante della colonna delle icone, separato dagli altri perché non cambia pagina. Il programma si ricorda la scelta. Le altre immagini di questo manuale sono prese con il pannello Oggi nascosto, per lasciare più spazio alla pagina.</p>
 <p><strong>Nota veloce da qualsiasi programma.</strong> Premi <strong>Ctrl+Alt+P</strong> anche mentre lavori in un altro programma: ProjectLinks viene in primo piano con il cursore nella nota veloce. Dal menu dell'icona vicino all'orologio (tasto destro) trovi anche <strong>Nuovo promemoria</strong> e <strong>Ore di oggi</strong>.</p>
 <p>Nella pagina <strong>Oggi</strong> quattro riquadri ti dicono a colpo d'occhio se va tutto bene:</p>
 <p><img alt="Riquadri di stato" src="img/d-riepilogo.png" /></p>
@@ -109,18 +119,19 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <p>Prima una distinzione semplice:</p>
 <ul>
 <li>un <strong>progetto</strong> è un lavoro con un inizio e una fine, di solito per un cliente (per esempio <em>Quadro elettrico linea 3</em>);</li>
+<li>un <strong>cliente</strong> raccoglie i progetti fatti per lui, con le sue cartelle, la sua anagrafica e il riepilogo di ore, offerte e fatture;</li>
 <li>un'<strong>area</strong> è una parte stabile dell'attività, che non finisce mai (per esempio <em>Amministrazione</em> o <em>Commerciale</em>).</li>
 </ul>
 <p>Per crearne uno:</p>
 <ol>
-<li>Premi <strong>+ Nuovo progetto o area</strong> nella colonna di sinistra.</li>
-<li>Scegli <strong>Progetto</strong> o <strong>Area</strong>.</li>
-<li>Scrivi il nome. Cliente e date sono facoltativi.</li>
+<li>Premi <strong>+ Nuovo → Progetto, cliente o area</strong> in alto (<strong>Ctrl+N</strong>), oppure il <strong>+</strong> in cima al pannello Progetti.</li>
+<li>Scegli <strong>Progetto</strong>, <strong>Cliente</strong> o <strong>Area</strong>.</li>
+<li>Scrivi il nome. Clienti (anche più di uno) e date sono facoltativi; in ogni scelta di cliente trovi anche <strong>+ Crea nuovo</strong>.</li>
 <li>Se contiene documenti personali (estratti conto, buste paga), spunta <strong>Dati riservati</strong>: i file si cercheranno solo per nome e il loro contenuto non verrà letto.</li>
 <li>Per un lavoro per un cliente puoi spuntare <strong>È una commessa: prepara le sezioni</strong>: il progetto nasce già con le sezioni da <em>00 Contratto</em> a <em>07 Ore e fatturazione</em>.</li>
 <li>Premi <strong>Crea e aggiungi i file</strong>.</li>
 </ol>
-<p>Puoi cambiare idea più tardi: nella scheda <strong>Dettagli</strong> scegli di nuovo <em>Progetto</em> o <em>Area</em> e attivi o togli <em>Dati riservati</em>.</p>
+<p>Puoi cambiare idea più tardi: nella scheda <strong>Panoramica</strong> scegli di nuovo <em>Progetto</em>, <em>Cliente</em> o <em>Area</em> e attivi o togli <em>Dati riservati</em>.</p>
 <p><img alt="Nuovo progetto o area" src="img/nuovo-progetto.png" /></p>
 <h2 id="4-collegare-cartelle-e-file">4. Collegare cartelle e file</h2>
 <p>Collegare vuol dire dire a ProjectLinks <em>dove</em> sono le cose. I file restano dove sono.</p>
@@ -167,13 +178,13 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <li><strong>Togli dal progetto</strong>: toglie solo il collegamento. <strong>Il file resta sul disco.</strong></li>
 </ul>
 <h3 id="il-tasto-destro">Il tasto destro</h3>
-<p>Il <strong>tasto destro</strong> del mouse su un progetto nella colonna di sinistra, su un riquadro della pagina Inizio, su una cartella, su una sezione, su un'etichetta o su una riga della pagina Backup apre il menu di quell'elemento, proprio dove hai cliccato. Nei campi di testo resta il solito menu di Windows (copia, incolla).</p>
+<p>Il <strong>tasto destro</strong> del mouse su un progetto nel pannello Progetti, su un riquadro della pagina Oggi, su una cartella, su una sezione, su un'etichetta o su una riga della pagina Backup apre il menu di quell'elemento, proprio dove hai cliccato. Nei campi di testo resta il solito menu di Windows (copia, incolla).</p>
 <p><img alt="Menu del tasto destro su un'area" src="img/d-tasto-destro.png" /></p>
 <h3 id="lo-stato-del-backup">Lo stato del backup</h3>
 <p>Accanto al nome vedi se le cartelle sono salvate: <strong>Nel backup</strong>, <strong>N di M non nel backup</strong> oppure <strong>Backup non impostato</strong>. Clicca l'indicazione per vedere cosa manca: per le cartelle non salvate c'è <strong>Aggiungi al backup</strong>.</p>
 <p><img alt="Stato del backup di un progetto" src="img/d-stato-backup.png" /></p>
 <h3 id="il-colore">Il colore</h3>
-<p>Ogni progetto e area ha un colore, la sua «linguetta», che vedi nella barra laterale, nella pagina Inizio e nelle ricerche. Per cambiarlo: scheda <strong>Dettagli</strong> → <strong>Colore</strong>, oppure <strong>tasto destro</strong> sul progetto nella colonna di sinistra. Si salva subito.</p>
+<p>Ogni progetto e area ha un colore, la sua «linguetta», che vedi nel pannello Progetti, nella pagina Oggi e nelle ricerche. Per cambiarlo: scheda <strong>Panoramica</strong> → <strong>Colore</strong>, oppure <strong>tasto destro</strong> sul progetto nel pannello Progetti. Si salva subito.</p>
 <h3 id="le-schede-del-progetto">Le schede del progetto</h3>
 <ul>
 <li><strong>Panoramica</strong>: progetto o area, nome, cliente, date, note, stato, colore, dati riservati ed etichette; per una commessa anche fase, ore previste e stato dei repository Git. Per un cliente: il riepilogo di ore, offerte e fatture.</li>
@@ -181,6 +192,9 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <li><strong>Lavoro</strong>: <strong>Ore</strong>, <strong>Offerte e fatture</strong> e <strong>Diario</strong> del progetto.</li>
 <li><strong>Anagrafica</strong>: dati e contatti del cliente.</li>
 </ul>
+<p><img alt="Panoramica" src="img/progetto-panoramica.png" /></p>
+<p><img alt="Lavoro" src="img/progetto-lavoro.png" /></p>
+<p><img alt="Anagrafica di un cliente" src="img/cliente-anagrafica.png" /></p>
 <p>La <strong>consegna</strong> (lo ZIP per il cliente, sezione 9) e <strong>Crea un appuntamento…</strong> stanno nel menu <strong>⋯</strong>.</p>
 <p>Le <strong>aree</strong> funzionano allo stesso modo:</p>
 <p><img alt="Pagina di un'area" src="img/area.png" /></p>
@@ -209,7 +223,7 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 </tbody>
 </table>
 <h2 id="7-preferiti-e-recenti">7. Preferiti e recenti</h2>
-<p>Metti la <strong>stella ☆</strong> su progetti, aree, cartelle o file che usi spesso: li ritrovi nella pagina Inizio. Per toglierla clicca di nuovo la stella e conferma con <strong>Togli</strong>: così un clic sbagliato non cancella un preferito.</p>
+<p>Metti la <strong>stella ☆</strong> su progetti, aree, cartelle o file che usi spesso: li ritrovi nella pagina Oggi. Per toglierla clicca di nuovo la stella e conferma con <strong>Togli</strong>: così un clic sbagliato non cancella un preferito.</p>
 <p><img alt="Conferma per togliere un preferito" src="img/d-togli-preferito.png" /></p>
 <p><img alt="Preferiti" src="img/d-preferiti.png" /></p>
 <p>Accanto, <strong>Usati di recente</strong> elenca i progetti visitati e i file aperti da ProjectLinks, dal più recente.</p>
@@ -221,12 +235,11 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <li>nei nomi di progetti e clienti.</li>
 </ul>
 <p><img alt="Risultati della ricerca" src="img/cerca.png" /></p>
-<p>Le <strong>etichette</strong> (per esempio <em>fisco</em>, <em>2026</em>) collegano progetti e aree diversi. Le aggiungi in <strong>Dettagli</strong>; ognuna ha un colore. Un clic su un'etichetta mostra tutto ciò che la porta; nella colonna di sinistra le etichette filtrano l'elenco. Colore, nome ed eliminazione si gestiscono in <strong>Impostazioni → Etichette</strong>.</p>
-<p><img alt="Filtro per etichetta nella colonna di sinistra" src="img/d-filtro-etichette.png" /></p>
+<p>Le <strong>etichette</strong> (per esempio <em>fisco</em>, <em>2026</em>) collegano progetti e aree diversi. Le aggiungi in <strong>Panoramica</strong>; ognuna ha un colore. Un clic su un'etichetta mostra tutto ciò che la porta; nel pannello Progetti la tendina <em>Tutte le etichette</em> filtra l'elenco. Colore, nome ed eliminazione si gestiscono in <strong>Impostazioni → Etichette</strong>.</p>
 <p>I file delle aree con <strong>dati riservati</strong> si trovano solo per nome.</p>
 <p>Le parole trovate sono evidenziate tra «virgolette». Con <strong>Restringi la ricerca</strong> scegli un progetto o un'area, un cliente, un'etichetta o un periodo di modifica. Dentro un progetto c'è anche una ricerca limitata a quel progetto.</p>
 <h2 id="9-preparare-uno-zip-per-il-cliente">9. Preparare uno ZIP per il cliente</h2>
-<p>Nella scheda <strong>Consegna</strong> di un progetto:</p>
+<p>Nel menu <strong>⋯</strong> in alto nella pagina di un progetto scegli <strong>Consegna: crea lo ZIP…</strong>, poi:</p>
 <ol>
 <li>spunta le cartelle e i file da includere;</li>
 <li>se vuoi, scrivi quali tipi includere (per esempio <code>*.pdf</code>) o escludere;</li>
@@ -238,7 +251,7 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <h2 id="10-il-backup-sul-nas">10. Il backup sul NAS</h2>
 <p>Il backup tiene sul NAS una <strong>copia aggiornata</strong> delle cartelle che scegli, più le <strong>versioni vecchie</strong> e i <strong>file eliminati</strong>, per poterli recuperare anche dopo settimane. Non cancella mai niente da solo.</p>
 <h3 id="prima-configurazione-due-passi">Prima configurazione: due passi</h3>
-<p>Vai in <strong>Impostazioni → Backup</strong>. I numeri ti guidano, e diventano una spunta verde quando il passo è fatto.</p>
+<p>Vai in <strong>Impostazioni → Backup sul NAS</strong>. I numeri ti guidano, e diventano una spunta verde quando il passo è fatto.</p>
 <p><img alt="Impostazioni del backup" src="img/impostazioni-backup.png" /></p>
 <p><strong>Passo 1 · Dove salvare il backup.</strong> Scrivi la cartella del NAS o premi <strong>Sfoglia…</strong>. Se il NAS chiede nome utente e password, scrivili: la password la custodisce Windows, non il programma. Premi <strong>Prova la connessione</strong>, poi <strong>Salva</strong>.</p>
 <p><img alt="Passo 1" src="img/d-passi-backup.png" /></p>
@@ -309,8 +322,8 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <h2 id="11-le-altre-impostazioni">11. Le altre impostazioni</h2>
 <p>Le impostazioni sono divise in tre gruppi, nella colonna a sinistra della pagina:</p>
 <ul>
-<li><strong>Generale</strong>: Aspetto e avvio, Programmi, Etichette, Archivio;</li>
-<li><strong>Lavoro</strong>: Ore e attività, Offerte e fatture, Calendario;</li>
+<li><strong>Generale</strong>: Aspetto e avvio, Programmi, Etichette, Elenchi, Archivio;</li>
+<li><strong>Lavoro</strong>: Ore e attività, Offerte e fatture, Calendario, Telefono;</li>
 <li><strong>Dati e sicurezza</strong>: Backup sul NAS, Ricerca e dati, Assistenti AI.</li>
 </ul>
 <p>Non ricordi dove sta un'impostazione? Scrivi una parola nel campo <strong>Cerca un'impostazione</strong> (per esempio <em>km</em> o <em>tema</em>) e premi <strong>Invio</strong>.</p>
@@ -319,9 +332,27 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <li><strong>Ore della giornata</strong>: l'obiettivo (predefinito 8) e i giorni lavorativi (dal lunedì al venerdì).</li>
 <li><strong>Tariffa oraria</strong> e <strong>tariffa al km</strong>, usate quando prepari una fattura dalle ore.</li>
 <li><strong>Tipi di attività</strong>: uno per riga (Sviluppo, Collaudo e messa in servizio, Riunione, Trasferta…). Aggiungi, togli o rinomina quelli che ti servono.</li>
+<li><strong>Inizio della giornata</strong> e <strong>pausa pranzo</strong> (predefiniti 8:30 e 12:30–13:30): le ore scritte senza orario vanno nel primo spazio libero da lì, saltando la pausa.</li>
+<li><strong>Ore dai file</strong> (predefiniti 30 e 30 minuti): quanti minuti al massimo tra due salvataggi dello stesso blocco di lavoro, e quanti minuti contare prima del primo salvataggio.</li>
 </ul>
+<p><img alt="Impostazioni, ore e attività" src="img/impostazioni-ore.png" /></p>
+<h3 id="elenchi">Elenchi</h3>
+<p>Le scelte che il programma propone, da cambiare come ti servono:</p>
+<ul>
+<li><strong>Fasi delle commesse</strong>: le colonne della pagina Commesse. Rinomina, sposta con le frecce, togli o aggiungi una fase. Le commesse tengono la loro fase anche se la rinomini o la sposti; se togli una fase in uso, restano in una colonna «Fase tolta» finché non ne scegli un'altra.</li>
+<li><strong>Cartelle di una commessa</strong>: i prefissi (SW, FW, MEC, EL, DOC…) con cui ProjectLinks riconosce le cartelle della stessa commessa, e le sezioni preparate per una commessa nuova (00 Contratto… 07 Ore e fatturazione).</li>
+<li><strong>Stati dei progetti</strong>: i nomi di «in corso», «in pausa» e «concluso».</li>
+<li><strong>Colori</strong>: i colori di progetti, aree ed etichette, con il loro nome.</li>
+</ul>
+<p>Premi <strong>Salva gli elenchi</strong> per confermare.</p>
+<p><img alt="Impostazioni, elenchi" src="img/impostazioni-elenchi.png" /></p>
+<h3 id="offerte-e-fatture">Offerte e fatture</h3>
+<p>Il modello del numero di offerte e fatture (per esempio <code>{n:000}-{yyyy}</code>), le parole che riconoscono i file di offerte e fatture nelle cartelle, il modello Word delle offerte, i giorni di pagamento, quando sollecitare e i parametri del regime forfettario. Vedi la sezione 13.</p>
+<p><img alt="Impostazioni, offerte e fatture" src="img/impostazioni-documenti.png" /></p>
 <h3 id="calendario">Calendario</h3>
 <p>Vedi la sezione 12, <em>Appuntamenti di Google Calendar</em>.</p>
+<h3 id="telefono">Telefono</h3>
+<p>Vedi la sezione 15, <em>L'app sul telefono</em>.</p>
 <h3 id="programmi">Programmi</h3>
 <p><img alt="Impostazioni Programmi" src="img/impostazioni-programmi.png" /></p>
 <ul>
@@ -353,12 +384,14 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <p><img alt="Conferma di eliminazione" src="img/d-elimina.png" /></p>
 <p>Il pulsante <strong>Elimina da ProjectLinks</strong> resta spento finché il nome scritto non è identico.</p>
 <h2 id="12-scadenze-e-promemoria">12. Scadenze e promemoria</h2>
-<p>La pagina <strong>Scadenze e promemoria</strong> (nella colonna di sinistra) tiene due cose diverse:</p>
+<p>La pagina <strong>Scadenze e promemoria</strong> (icona <strong>Scadenze</strong> nella colonna di sinistra) tiene due cose diverse:</p>
 <ul>
 <li>le <strong>scadenze</strong>: cose da fare entro una data, una volta o a ripetizione (tasse, bollo sulle fatture, estratto conto del mese, rinnovi). Più la data si avvicina, più si fanno notare: grigio quando è lontana, poi blu, poi ambra, bordo rosso il giorno stesso. Se la data è superata vanno <strong>in allarme</strong>: rosso pieno, in cima all'elenco, punto esclamativo sull'icona vicino all'orologio e un avviso ogni ora finché non le segni come fatte o le rimandi;</li>
 <li>i <strong>promemoria</strong>: cose da non dimenticare senza una data, come <em>Rispondere alla mail di Euromagneti</em>. Nella scheda <strong>Promemoria</strong> scrivi la frase, scegli se vuoi un'area e premi <strong>Invio</strong>. Restano lì finché non clicchi il cerchietto o <strong>Fatto</strong>. Non vanno mai in allarme. Se scopri che una data c'è, dal menu <strong>⋯</strong> scegli <strong>Dai una data</strong> e diventa una scadenza.</li>
 </ul>
-<p>Accanto alla voce della barra compare un numero: <strong>rosso</strong> (che pulsa) se qualcosa è in allarme, arancione se scade oggi, blu se scade nei prossimi giorni, grigio se ci sono solo promemoria. Le più vicine e i promemoria li trovi anche in <strong>Inizio</strong>, nel riquadro <em>Scadenze e promemoria</em>.</p>
+<p>Accanto alla voce della barra compare un numero: <strong>rosso</strong> (che pulsa) se qualcosa è in allarme, arancione se scade oggi, blu se scade nei prossimi giorni, grigio se ci sono solo promemoria. Le più vicine e i promemoria li trovi anche nella pagina <strong>Oggi</strong>, nel riquadro <em>Scadenze e promemoria</em>, e nel pannello Oggi.</p>
+<p><img alt="Scadenze" src="img/scadenze.png" /></p>
+<p><img alt="Promemoria" src="img/scadenze-promemoria.png" /></p>
 <p><strong>Per partire in un minuto</strong> premi <strong>Scadenze tipo</strong>: scegli dall'elenco quelle che ti riguardano (pensate per il regime forfettario) e premi <strong>Aggiungi le scelte</strong>. Per i rinnovi personali (assicurazione, PEC, firma digitale) scrivi tu la data. Le date sono quelle abituali: falle confermare dal commercialista, perché possono cambiare.</p>
 <p><strong>Una scadenza nuova</strong>: <strong>Nuova scadenza</strong>, oppure clic su un giorno del calendario. Scegli:
 - cosa fare e la data;
@@ -371,27 +404,66 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <p>Nel menu <strong>⋯</strong> di ogni scadenza: <strong>Ricordamelo domani</strong> (o tra 3 giorni, tra una settimana) sospende gli avvisi senza spostare la data; <strong>Salta questa volta</strong>; <strong>Modifica</strong>; <strong>Elimina</strong> (se ha già uno storico viene solo sospesa, e la ritrovi in <em>Concluse o sospese</em>).</p>
 <p><strong>Gli avvisi</strong> arrivano dall'icona vicino all'orologio, anche con la finestra chiusa: ogni ora per quello che è in ritardo o scade oggi, una volta al giorno per quello che scade nei prossimi giorni. Clicca l'avviso per aprire le scadenze. Se il PC era spento, li vedi appena riapri il programma.</p>
 <p><strong>Calendario</strong>: la scheda <em>Calendario</em> mostra il mese, con i giorni festivi in grigio e le scadenze colorate (rosso in ritardo, arancione oggi, blu nei prossimi giorni). Con <strong>Esporta calendario</strong> salvi un file <code>.ics</code> con i prossimi 12 mesi da aprire con Outlook o da importare nel calendario del telefono. È solo una copia: le modifiche si fanno in ProjectLinks.</p>
+<p><img alt="Calendario delle scadenze e degli appuntamenti" src="img/scadenze-calendario.png" /></p>
 <h3 id="appuntamenti-di-google-calendar">Appuntamenti di Google Calendar</h3>
 <p>ProjectLinks può <strong>mostrare</strong> i tuoi appuntamenti di Google Calendar nel calendario delle scadenze (in azzurro), nel pannello Oggi e nel foglio delle ore. Non scrive mai nel tuo calendario.</p>
 <p><strong>Per collegarlo</strong> (una volta sola):
 1. In Google Calendar, dal computer: <strong>Impostazioni</strong> → clic sul tuo calendario a sinistra → <strong>Integra calendario</strong> → copia l'<strong>Indirizzo segreto in formato iCal</strong> (non quello pubblico).
 2. In ProjectLinks: <strong>Impostazioni → Calendario</strong> → spunta <em>Leggi gli appuntamenti dai calendari qui sotto</em> → incolla l'indirizzo, dai un nome e premi <strong>Aggiungi</strong>.</p>
-<p>L'indirizzo segreto è come una password: chi lo conosce vede i tuoi appuntamenti. ProjectLinks lo tiene in Gestione credenziali di Windows e non lo mostra più. Se pensi che qualcuno lo conosca, in Google premi <em>Reimposta</em> e incolla quello nuovo. Il calendario si rilegge all'avvio e ogni 15 minuti; senza rete vedi l'ultima copia letta.</p>
+<p>L'indirizzo segreto è come una password: chi lo conosce vede i tuoi appuntamenti. ProjectLinks lo tiene in Gestione credenziali di Windows e non lo mostra più. Se pensi che qualcuno lo conosca, in Google premi <em>Reimposta</em> e incolla quello nuovo. Il calendario si rilegge all'avvio e ogni 15 minuti; senza rete vedi l'ultima copia letta. Un appuntamento creato da ProjectLinks si vede subito, in corsivo e «in attesa», finché Google non lo conferma: nel frattempo il calendario si rilegge ogni minuto. Se non lo salvi in Google, dopo due ore sparisce.</p>
+<p><img alt="Impostazioni, calendario" src="img/impostazioni-calendario.png" /></p>
 <p><strong>Un appuntamento nuovo</strong>: <strong>Nuovo appuntamento</strong> nella pagina Scadenze, <strong>+ Nuovo → Appuntamento</strong>, oppure dal menu <strong>⋯</strong> di un progetto. Scrivi titolo, giorno, ora, luogo e progetto, poi <strong>Apri in Google Calendar</strong>: si apre una finestra di ProjectLinks con l'appuntamento già scritto in Google. Controllalo e premi <strong>Salva</strong> lì. La prima volta Google ti chiede di accedere. Se nella finestra l'accesso non va, premi <strong>Apri nel browser</strong>; se preferisci sempre il browser, in <em>Impostazioni → Calendario</em> togli la spunta da <em>Apri Google Calendar in una finestra di ProjectLinks</em>. Per un progetto con dati riservati il nome del progetto non viene scritto nell'appuntamento.</p>
+<h2 id="13-ore-offerte-e-fatture">13. Ore, offerte e fatture</h2>
 <h3 id="le-ore-della-giornata">Le ore della giornata</h3>
 <p>La pagina <strong>Ore</strong> ha tre schede:</p>
+<p><img alt="Il foglio delle ore della giornata" src="img/ore-giorno.png" /></p>
 <ul>
-<li><strong>Giorno</strong>: una riga per ogni attività, con progetto, tipo di attività, durata (<em>1:30</em>) oppure dalle/alle, fatturabile, km, spese e note. Ogni riga si salva da sola. In alto vedi il totale rispetto all'obiettivo. <strong>Spalma sul giorno</strong> distribuisce le ore mancanti sui progetti delle ultime settimane: controlla e correggi. <strong>Copia da…</strong> riprende le righe dell'ultimo giorno con ore. <strong>Dal calendario</strong> trasforma un appuntamento in una riga di ore.</li>
-<li><strong>Settimana</strong>: le ore di ogni giorno per progetto. In rosso i giorni sotto l'obiettivo.</li>
-<li><strong>Riepilogo</strong>: le ore del periodo per cliente, per attività e per progetto, con km e spese. Scegli un cliente ed <strong>Esporta CSV</strong> per mandargli il resoconto.</li>
+<li><strong>Giorno</strong>: una riga per ogni attività, con progetto, tipo di attività, dalle/alle e durata, fatturabile, km, spese e note. Ogni riga si salva da sola. Orari e durate si scrivono (<em>8:30</em>, <em>830</em>, <em>1:30</em>, <em>90m</em>) o si scelgono dalla tendina. Le tre caselle si riempiono a vicenda: con dalle e durata calcola alle, con alle e durata calcola dalle; con la sola durata la riga va nel primo orario libero della giornata, dall'inizio della giornata e saltando la pausa (se non ci sta tutta prima della pausa, diventa due righe). Vale anche per le ore scritte nella scheda del progetto, dal telefono o da un assistente AI; il cronometro, quando lo fermi, scrive dalle/alle fino a quel momento. La nota propone quelle usate di recente sullo stesso progetto. In alto vedi il totale rispetto all'obiettivo. <strong>Spalma sul giorno</strong> distribuisce le ore mancanti sui progetti delle ultime settimane: controlla e correggi. <strong>Copia da…</strong> riprende le righe dell'ultimo giorno con ore. <strong>Dal calendario</strong> trasforma un appuntamento in una riga di ore.</li>
+<li><strong>Dai file modificati</strong>: ProjectLinks guarda a che ora hai salvato i file delle cartelle collegate e propone le ore che mancano. I salvataggi vicini (meno di 30 minuti) fanno un blocco, che parte 30 minuti prima del primo salvataggio. Il tempo va al progetto del file; se il file è anche in un cliente o in un'area vince il progetto; se è in due progetti il tempo si divide tra i due. Le ore già scritte e la pausa restano libere. Spunta le proposte giuste e premi <strong>Aggiungi le ore spuntate</strong>. Nella <strong>Settimana</strong>, <strong>Proponi le ore dai file</strong> fa lo stesso per tutti i giorni lavorativi sotto l'obiettivo. Di ogni file ProjectLinks conosce solo l'ultimo salvataggio: un file salvato di nuovo il giorno dopo non conta più per il giorno prima.</li>
 </ul>
+<p><img alt="Ore proposte dai file modificati" src="img/d-ore-dai-file.png" />
+- <strong>Settimana</strong>: le ore di ogni giorno per progetto. In rosso i giorni sotto l'obiettivo. Sotto, il grafico delle <strong>ultime 12 settimane</strong>: ore fatturabili in blu, interne in grigio, e il trattino dell'obiettivo (contato fino a oggi). Passa il mouse su una colonna per i numeri.</p>
+<p><img alt="La settimana" src="img/ore-settimana.png" /></p>
+<p><img alt="Grafico delle ultime 12 settimane" src="img/d-grafico-ore.png" />
+- <strong>Riepilogo</strong>: in alto il grafico dell'andamento (per mese se scegli tutto l'anno, per giorno se scegli un mese; con un cliente scelto, solo le sue ore e senza obiettivo); poi le ore del periodo per cliente, per attività e per progetto, con km e spese. Scegli un cliente ed <strong>Esporta CSV</strong> per mandargli il resoconto.</p>
+<p><img alt="Riepilogo delle ore" src="img/ore-riepilogo.png" /></p>
 <p>Se il cronometro resta acceso la sera o per più di 5 ore, l'icona vicino all'orologio te lo ricorda. Se chiudi il programma con il cronometro acceso, ti chiede se fermarlo.</p>
-<p>Il venerdì apri <strong>Lavoro → Revisione della settimana</strong> per vedere in una pagina sola i giorni con poche ore, le ore non fatturate, le offerte ferme, le fatture da sollecitare, le scadenze della prossima settimana e i promemoria aperti. <strong>Lavoro → Commesse</strong> mostra le commesse per fase: trascina una scheda per cambiarne la fase.</p>
-<h2 id="13-assistenti-ai-mcp">13. Assistenti AI (MCP)</h2>
-<p>ProjectLinks ha un <strong>server MCP</strong> integrato: un assistente AI che gira sul tuo PC (Claude Code, Claude Desktop e gli altri programmi che supportano MCP, il protocollo standard per collegare gli assistenti ai programmi) può usare ProjectLinks come lo usi tu. Gli chiedi a parole <em>«trova l'offerta della pompa per Rossi e dimmi il prezzo»</em>, <em>«cosa scade questo mese?»</em>, <em>«il backup è a posto?»</em>, <em>«crea la commessa Verdi con le sezioni standard e collega la cartella D:\Lavoro\Verdi»</em>, e lui fa le ricerche, legge i documenti e ti risponde.</p>
-<p><strong>È spento finché non lo accendi.</strong> In <strong>Impostazioni → Assistenti AI</strong> attiva <em>Permetti agli assistenti AI di usare ProjectLinks</em>. Da quel momento l'assistente può <strong>consultare</strong>: progetti, aree, collegamenti, ricerca anche dentro i file, testo dei documenti, scadenze, promemoria, stato del backup, versioni salvate. Il resto lo decidi tu, con tre interruttori:</p>
+<h3 id="offerte-e-fatture_1">Offerte e fatture</h3>
+<p>La pagina <strong>Lavoro</strong> (icona a sinistra) si apre su <strong>Offerte e fatture</strong>: il registro di offerte e fatture, con numero, data, cliente, progetto, importo e stato. I file restano dove sono: il registro ricorda solo i dati e, se vuoi, il file collegato.</p>
+<p><img alt="Registro di offerte e fatture" src="img/documenti.png" /></p>
 <ul>
-<li><strong>Modificare i dati di ProjectLinks</strong>: creare progetti e aree, collegare cartelle, aggiungere sezioni ed etichette, segnare scadenze e promemoria come fatti, avviare un controllo o il backup;</li>
+<li><strong>Nuova offerta</strong> e <strong>Nuova fattura</strong> propongono il numero successivo, secondo il modello scelto in <em>Impostazioni → Offerte e fatture</em>. Il numero è unico per tipo e anno.</li>
+<li>Un'offerta può nascere da un <strong>modello Word</strong>: ProjectLinks crea un file nuovo nella cartella del progetto, senza mai sovrascrivere.</li>
+<li><strong>Importa dai file</strong> cerca nelle cartelle collegate i file di offerte e fatture non ancora nel registro e legge importo e data: spunta quelli giusti e controlla i valori.</li>
+<li><strong>Fattura dalle ore</strong> prepara una fattura con le ore non ancora fatturate di un cliente, alla tariffa oraria e al km delle impostazioni.</li>
+<li>In cima, <strong>Da sistemare</strong> segnala un'offerta accettata ancora da fatturare o una fattura scaduta: <strong>Crea la fattura</strong> o <strong>Segna come pagata oggi</strong>.</li>
+</ul>
+<p>Le altre schede della pagina:</p>
+<ul>
+<li><strong>Incassi</strong>: le fatture aperte divise per quanto sono in ritardo e quelle <strong>da sollecitare</strong>; <strong>Crea i promemoria</strong> aggiunge un promemoria per ognuna (il sollecito lo scrivi tu).</li>
+<li><strong>Forfettario</strong>: quanto hai incassato nell'anno, quanto manca al limite del regime e una <strong>stima</strong> di imposta e contributi da mettere da parte. È una stima: i conti veri li fa il commercialista.</li>
+<li><strong>Statistiche offerte</strong>: offerte inviate, accettate e rifiutate per anno, con il tasso di accettazione e il valore.</li>
+</ul>
+<p><img alt="Incassi" src="img/documenti-incassi.png" /></p>
+<p><img alt="Forfettario" src="img/documenti-forfettario.png" /></p>
+<p><img alt="Statistiche delle offerte" src="img/documenti-statistiche.png" /></p>
+<h3 id="commesse-revisione-prezzi-e-licenze">Commesse, revisione, prezzi e licenze</h3>
+<p>Nella stessa pagina <strong>Lavoro</strong>, le altre schede in alto:</p>
+<ul>
+<li><strong>Commesse</strong>: i progetti in corso per fase (Offerta, Ordine, Sviluppo, Collaudo, Consegna, Fatturata; le fasi si cambiano in <em>Impostazioni → Elenchi</em>). Trascina una scheda per cambiarne la fase; la barra mostra le ore lavorate rispetto a quelle previste.</li>
+<li><strong>Revisione della settimana</strong>: il venerdì, in una pagina sola, i giorni con poche ore, le ore da fatturare, le offerte senza risposta, le fatture da incassare, le scadenze della prossima settimana e i promemoria aperti.</li>
+<li><strong>Prezzi</strong>: il calcolo del prezzo di una fornitura o di un lavoro, con costi, ricarichi, margine, tasse e contributi, a partire da un modello (per esempio <em>Vendita prodotto</em>). Puoi salvare il calcolo, duplicarlo e usarlo per una nuova offerta.</li>
+<li><strong>Licenze</strong>: le licenze software dei clienti (prodotto, macchina, cliente, scadenza) con l'avviso 30 giorni prima. <strong>Cerca file di licenza</strong> trova nelle cartelle collegate i file di licenza non ancora registrati.</li>
+</ul>
+<p><img alt="Commesse per fase" src="img/commesse.png" /></p>
+<p><img alt="Revisione della settimana" src="img/revisione.png" /></p>
+<p><img alt="Calcolo prezzi" src="img/prezzi.png" /></p>
+<p><img alt="Licenze" src="img/licenze.png" /></p>
+<h2 id="14-assistenti-ai-mcp">14. Assistenti AI (MCP)</h2>
+<p>ProjectLinks ha un <strong>server MCP</strong> integrato: un assistente AI che gira sul tuo PC (Claude Code, Claude Desktop e gli altri programmi che supportano MCP, il protocollo standard per collegare gli assistenti ai programmi) può usare ProjectLinks come lo usi tu. Gli chiedi a parole <em>«trova l'offerta della pompa per Rossi e dimmi il prezzo»</em>, <em>«cosa scade questo mese?»</em>, <em>«il backup è a posto?»</em>, <em>«crea la commessa Verdi con le sezioni standard e collega la cartella D:\Lavoro\Verdi»</em>, e lui fa le ricerche, legge i documenti e ti risponde.</p>
+<p><strong>È spento finché non lo accendi.</strong> In <strong>Impostazioni → Assistenti AI</strong> attiva <em>Permetti agli assistenti AI di usare ProjectLinks</em>. Da quel momento l'assistente può <strong>consultare</strong>: progetti, aree, collegamenti, ricerca anche dentro i file, testo dei documenti, scadenze, promemoria, ore, offerte, fatture, incassi, stato delle commesse, stato del backup, versioni salvate. Il resto lo decidi tu, con tre interruttori:</p>
+<ul>
+<li><strong>Modificare i dati di ProjectLinks</strong>: creare progetti e aree, collegare cartelle, aggiungere sezioni ed etichette, segnare scadenze e promemoria come fatti, scrivere ore e note nel diario, avviare un controllo o il backup;</li>
 <li><strong>Aprire file e cartelle sul PC</strong>: come il tasto <strong>Apri</strong>;</li>
 <li><strong>Creare file nuovi</strong>: lo ZIP di consegna e i ripristini dal backup, sempre con un nome nuovo.</li>
 </ul>
@@ -402,6 +474,7 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <li>uscire dalle cartelle collegate: il resto del disco per lui non esiste;</li>
 <li>confermare un backup in pausa per il blocco anomalie, cambiare le impostazioni del backup, eliminare progetti o storico, cambiare i propri permessi.</li>
 </ul>
+<p><img alt="Impostazioni, assistenti AI" src="img/impostazioni-ai.png" /></p>
 <p><strong>Collegare l'assistente.</strong> Nella stessa scheda trovi l'indirizzo, la <strong>chiave di accesso</strong> (salvata in Gestione credenziali di Windows: trattala come una password) e tre configurazioni pronte con il tasto <strong>Copia</strong>:</p>
 <ul>
 <li><strong>Claude Code</strong>: incolla il comando nel terminale;</li>
@@ -412,7 +485,68 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <p><strong>Ultime richieste</strong> mostra cosa ha chiesto ogni assistente, quando e con quale esito: è il registro, per controllare cosa ha fatto. Quando un assistente cambia qualcosa, lo vedi subito anche nella finestra, con un avviso in basso.</p>
 <p>Il server risponde solo a questo PC (<code>localhost</code>) e rifiuta le richieste che arrivano da pagine web: niente passa da internet attraverso ProjectLinks. Quello che chiedi all'assistente, invece, va al servizio dell'assistente che usi, secondo le sue regole.</p>
 <hr />
-<h2 id="14-domande-frequenti">14. Domande frequenti</h2>
+<h2 id="15-lapp-sul-telefono">15. L'app sul telefono</h2>
+<p>Con l'app <strong>ProjectLinks</strong> sul telefono Android fai senza il PC le cose di tutti i giorni: avvii e fermi il cronometro, scrivi le ore, aggiungi promemoria e note nel diario, vedi scadenze e appuntamenti e mandi foto nelle cartelle dei progetti.</p>
+<p>Il telefono parla con il PC <strong>solo sul Wi-Fi di casa</strong>, con il PC acceso e ProjectLinks aperto. Fuori casa l'app registra tutto (anche l'ora esatta in cui avvii o fermi il cronometro) e lo manda appena torni.</p>
+<h3 id="prima-volta-quattro-passi">Prima volta: quattro passi</h3>
+<ol>
+<li>Sul PC esegui <strong>pubblica-telefono.bat</strong> nella cartella del progetto: crea l'app (<code>dist\telefono\ProjectLinks.apk</code>).</li>
+<li>Apri <strong>Impostazioni → Telefono</strong> e accendi <strong>Collega il telefono</strong>. Se Windows chiede se permettere a ProjectLinks di comunicare sulla rete, scegli <strong>Reti private</strong> e premi <strong>Consenti</strong>.</li>
+<li>In <strong>1. Installa l'app</strong> inquadra il codice con la fotocamera del telefono, scarica il file e installalo. Android chiede di permettere l'installazione da questa fonte: è normale per un'app che non viene dal Play Store.</li>
+<li>In <strong>2. Abbina il telefono</strong> premi <strong>Abbina un telefono</strong>. Sul telefono apri ProjectLinks, premi <strong>Inquadra il codice</strong> e punta la fotocamera sul codice sullo schermo del PC: appena lo legge, l'app si abbina da sola. Per abbinare di nuovo (PC nuovo, codice scaduto) usa il menu <strong>⋮</strong> in alto a destra: <strong>Inquadra un nuovo codice</strong> o <strong>Abbina a mano</strong>. Funziona anche inquadrando il codice con la fotocamera del telefono e aprendo il collegamento. Il codice vale 10 minuti e una volta sola. Se il codice non si legge, nell'app scegli <strong>Abbina a mano</strong>, scrivi indirizzo e codice e controlla che le 8 lettere del <strong>Controllo</strong> siano le stesse sul PC e sul telefono.</li>
+</ol>
+<p><img alt="Impostazioni, telefono" src="img/impostazioni-telefono.png" /></p>
+<p><img src="img/tel-abbina.png" alt="Abbinamento sul telefono" width="260"></p>
+<h3 id="le-quattro-schede">Le quattro schede</h3>
+<p>Le schede sono nella barra in basso. Il pulsante tondo in basso a destra aggiunge qualcosa nella scheda aperta (ore, promemoria). Trascina la pagina verso il basso per aggiornarla subito.</p>
+<ul>
+<li><strong>Ore</strong>: in alto il cronometro in corso con <strong>Pausa</strong>, <strong>Riprendi</strong> e <strong>Ferma</strong>. Sotto: avvia il cronometro su un progetto (o passa a un'altra attività), le ore di oggi rispetto all'obiettivo e il pulsante <strong>Ore</strong> per scriverle con durata o dalle/alle, attività, km, spese e nota.</li>
+<li><strong>Promemoria</strong>: i promemoria aperti, da spuntare quando sono fatti; <strong>Nuovo</strong> aggiunge un promemoria o una nota nel diario di un progetto.</li>
+<li><strong>Agenda</strong>: scadenze dei prossimi 14 giorni con <strong>Fatto</strong> e appuntamenti del calendario.</li>
+<li><strong>Foto</strong>: scegli progetto e cartella, scrivi un titolo (diventa il nome del file) e premi <strong>Scatta</strong> o <strong>Galleria</strong>. La foto diventa un file nuovo nella cartella: se il nome c'è già prende «(2)», niente viene sovrascritto.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ore</th>
+<th>Promemoria</th>
+<th>Agenda</th>
+<th>Foto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="img/tel-ore.png" alt="Ore" width="180"></td>
+<td><img src="img/tel-promemoria.png" alt="Promemoria" width="180"></td>
+<td><img src="img/tel-agenda.png" alt="Agenda" width="180"></td>
+<td><img src="img/tel-foto.png" alt="Foto" width="180"></td>
+</tr>
+</tbody>
+</table>
+<p>Per scrivere le ore premi <strong>Ore</strong>; per cambiare attività senza fermare a mano il cronometro, <strong>Passa a un'altra attività</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Scrivere le ore</th>
+<th>Passare a un'altra attività</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="img/tel-scrivi-ore.png" alt="Scrivere le ore" width="220"></td>
+<td><img src="img/tel-passa-a.png" alt="Passare a un'altra attività" width="220"></td>
+</tr>
+</tbody>
+</table>
+<p>Sotto il titolo vedi quando il telefono ha parlato con il PC l'ultima volta e quante cose aspettano di partire. Se il PC non ha potuto registrare qualcosa (per esempio il progetto è stato eliminato), l'app lo dice in rosso.</p>
+<h3 id="aggiornamenti-e-sicurezza">Aggiornamenti e sicurezza</h3>
+<ul>
+<li>Dopo ogni aggiornamento del programma riesegui <strong>pubblica-telefono.bat</strong>: l'app sul telefono mostra <strong>Scarica l'aggiornamento</strong>.</li>
+<li>Il PC risponde solo ai telefoni abbinati e solo dalla rete di casa. Il telefono parla solo con il tuo PC: controlla il suo certificato.</li>
+<li>Telefono perso? In <strong>Impostazioni → Telefono → Telefoni abbinati</strong> premi <strong>Scollega…</strong>: da quel momento non legge e non scrive più niente.</li>
+<li>Con <strong>Collega il telefono</strong> spento, il PC non risponde al telefono.</li>
+</ul>
+<h2 id="16-domande-frequenti">16. Domande frequenti</h2>
 <p><strong>Se tolgo un file da un progetto, lo cancello?</strong>
 No. Togli solo il collegamento. Il file resta sul disco.</p>
 <p><strong>Ho spostato una cartella con Esplora file. Devo fare qualcosa?</strong>

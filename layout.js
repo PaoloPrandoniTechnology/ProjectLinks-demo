@@ -1,4 +1,4 @@
-// Window layout (ADR 0026): the projects panel (left), the Oggi panel (right) and the status bar (bottom).
+// Window layout (ADR 0026): the projects panel (left) and the Oggi panel (right). The status bar is always shown.
 // Each panel is pinned (docked, pushes the page) or floating (shown on demand over the page, closes by itself),
 // and a pinned panel can be hidden. Loaded in <head>, before the first paint, so the layout does not jump.
 // Remembered by this window in localStorage, like the panel widths.
@@ -7,7 +7,7 @@
     const read = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch { return d; } };
     const save = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { } };
     const NARROW = 1100; // below this width the side panels always float, so the page keeps its room
-    const names = { left: 'Progetti', right: 'Oggi', bottom: 'Barra di stato' };
+    const names = { left: 'Progetti', right: 'Oggi' };
     const state = {};
     for (const p of Object.keys(names)) state[p] = { pin: read('pl.' + p + 'Pin', true), on: read('pl.' + p + 'On', true), open: false };
 
@@ -19,14 +19,13 @@
     } catch { }
 
     const narrow = () => window.innerWidth < NARROW;
-    const docked = p => state[p].pin && state[p].on && (p === 'bottom' || !narrow());
+    const docked = p => state[p].pin && state[p].on && !narrow();
 
     function apply() {
         for (const p of Object.keys(names)) {
             const s = state[p], dock = docked(p);
             root.classList.toggle(p + '-dock', dock);
-            // The status bar, when not pinned, waits as a thin strip at the bottom and shows on hover.
-            root.classList.toggle(p + '-float', !dock && (p === 'bottom' ? !s.pin : s.open));
+            root.classList.toggle(p + '-float', !dock && s.open);
             root.classList.toggle(p + '-pin', s.pin);
         }
         // The buttons show the state through these classes in CSS: Blazor redraws them, so no attribute is set here.
@@ -37,8 +36,7 @@
     /// Shows or hides a panel: a docked one stays hidden until shown again, a floating one only for now.
     function toggle(p) {
         const s = state[p];
-        if (s.pin && (p === 'bottom' || !narrow())) { s.on = !s.on; s.open = false; remember(p); }
-        else if (p === 'bottom') { s.pin = true; s.on = true; remember(p); }
+        if (s.pin && !narrow()) { s.on = !s.on; s.open = false; remember(p); }
         else s.open = !s.open;
         apply();
     }
@@ -51,7 +49,7 @@
     function pin(p) {
         const s = state[p];
         s.pin = !s.pin;
-        if (s.pin) { s.on = true; s.open = false; } else s.open = p !== 'bottom';
+        if (s.pin) { s.on = true; s.open = false; } else s.open = true;
         remember(p);
         apply();
     }
@@ -92,7 +90,6 @@
         if (!e.ctrlKey || e.shiftKey) return;
         const k = e.key.toLowerCase();
         if (k === 'b') { e.preventDefault(); toggle(e.altKey ? 'right' : 'left'); }
-        else if (k === 'j' && !e.altKey) { e.preventDefault(); toggle('bottom'); }
     });
 
     // Panel edges: drag to resize, double click for the normal width, arrows when focused.
