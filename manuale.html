@@ -48,7 +48,7 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <p>Se apri ProjectLinks quando è già aperto, ritrovi la stessa finestra: non se ne aprono due.</p>
 <h2 id="2-la-finestra-in-breve">2. La finestra in breve</h2>
 <p><img alt="La pagina Inizio" src="img/inizio.png" /></p>
-<p>La finestra ha sempre tre parti.</p>
+<p>La finestra è fatta così:</p>
 <table>
 <thead>
 <tr>
@@ -59,13 +59,18 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 </thead>
 <tbody>
 <tr>
-<td><strong>A sinistra</strong></td>
-<td>Il menu principale e l'elenco di aree e progetti, ognuno col suo colore. Il campo <em>Filtra</em> trova un progetto scrivendo una parte del nome o del cliente.</td>
+<td><strong>Tutto a sinistra</strong></td>
+<td>La colonna delle icone: <strong>Oggi</strong>, <strong>Progetti</strong>, <strong>Ore</strong>, <strong>Lavoro</strong>, <strong>Scadenze</strong>, <strong>Cerca</strong>, poi in basso <strong>Backup</strong> e <strong>Impostazioni</strong>.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Pannello Progetti</strong></td>
+<td>L'elenco di aree, clienti e progetti, ognuno col suo colore. Il campo <em>Filtra</em> trova un progetto scrivendo una parte del nome o del cliente. <strong>Ctrl+B</strong> lo apre e lo chiude.</td>
 <td><img alt="Barra laterale" src="img/d-barra-laterale.png" /></td>
 </tr>
 <tr>
 <td><strong>In alto</strong></td>
-<td>La ricerca, sempre a portata di mano. Puoi anche premere <strong>Ctrl+K</strong> da qualsiasi pagina.</td>
+<td><strong>Cerca o comando</strong>, sempre a portata di mano (<strong>Ctrl+K</strong> da qualsiasi pagina): trova file e progetti, ma anche comandi come <em>nuova fattura</em> o <em>ore di oggi</em>. Accanto, <strong>+ Nuovo</strong> (<strong>Ctrl+N</strong>) crea un progetto, ore, una scadenza, un promemoria, una nota, un'offerta, una fattura o un appuntamento, aprendo subito il modulo giusto.</td>
 <td><img alt="Ricerca in alto" src="img/d-ricerca-in-alto.png" /></td>
 </tr>
 <tr>
@@ -73,11 +78,21 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <td>La pagina che stai guardando.</td>
 <td></td>
 </tr>
+<tr>
+<td><strong>Pannello Oggi</strong>, a destra</td>
+<td>Le ore di oggi, il cronometro, le scadenze vicine, i promemoria, gli appuntamenti e la nota veloce.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>In basso</strong></td>
+<td>La barra di stato: backup, controllo dei file, ore di oggi.</td>
+<td></td>
+</tr>
 </tbody>
 </table>
-<p><strong>Più spazio alla pagina.</strong> Trascina il bordo destro della barra a sinistra per allargarla o stringerla (doppio clic sul bordo: larghezza normale). Il pulsante accanto al nome del programma la riduce alle sole icone e ai colori dei progetti: passando sopra col mouse vedi i nomi. Il programma si ricorda la scelta.</p>
-<p><img alt="Barra laterale compatta" src="img/barra-compatta.png" /></p>
-<p>Nella pagina <strong>Inizio</strong> quattro riquadri ti dicono a colpo d'occhio se va tutto bene:</p>
+<p><strong>Più spazio alla pagina.</strong> I due pannelli si possono <strong>fissare</strong> (restano aperti accanto alla pagina) oppure lasciare <strong>mobili</strong> (si aprono sopra la pagina e si chiudono da soli quando clicchi fuori): usa la puntina in alto nel pannello (<em>Fissa o sgancia</em>). I tre pulsanti in alto a destra mostrano o nascondono il pannello Progetti, la barra di stato e il pannello Oggi. Il programma si ricorda la scelta.</p>
+<p><strong>Nota veloce da qualsiasi programma.</strong> Premi <strong>Ctrl+Alt+P</strong> anche mentre lavori in un altro programma: ProjectLinks viene in primo piano con il cursore nella nota veloce. Dal menu dell'icona vicino all'orologio (tasto destro) trovi anche <strong>Nuovo promemoria</strong> e <strong>Ore di oggi</strong>.</p>
+<p>Nella pagina <strong>Oggi</strong> quattro riquadri ti dicono a colpo d'occhio se va tutto bene:</p>
 <p><img alt="Riquadri di stato" src="img/d-riepilogo.png" /></p>
 <ul>
 <li><strong>Backup sul NAS</strong>: quando è stato fatto l'ultimo.</li>
@@ -159,12 +174,14 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <p><img alt="Stato del backup di un progetto" src="img/d-stato-backup.png" /></p>
 <h3 id="il-colore">Il colore</h3>
 <p>Ogni progetto e area ha un colore, la sua «linguetta», che vedi nella barra laterale, nella pagina Inizio e nelle ricerche. Per cambiarlo: scheda <strong>Dettagli</strong> → <strong>Colore</strong>, oppure <strong>tasto destro</strong> sul progetto nella colonna di sinistra. Si salva subito.</p>
-<h3 id="le-altre-schede-del-progetto">Le altre schede del progetto</h3>
+<h3 id="le-schede-del-progetto">Le schede del progetto</h3>
 <ul>
-<li><strong>Consegna</strong>: prepara uno ZIP per il cliente (sezione 9).</li>
-<li><strong>Dettagli</strong>: progetto o area, nome, cliente, date, note, stato, colore, dati riservati ed etichette.</li>
-<li><strong>Registro</strong>: la storia dei collegamenti, per esempio quando un file è stato spostato e ritrovato.</li>
+<li><strong>Panoramica</strong>: progetto o area, nome, cliente, date, note, stato, colore, dati riservati ed etichette; per una commessa anche fase, ore previste e stato dei repository Git. Per un cliente: il riepilogo di ore, offerte e fatture.</li>
+<li><strong>File</strong>: cartelle e file collegati (descritti sopra) e il registro dei collegamenti, per esempio quando un file è stato spostato e ritrovato.</li>
+<li><strong>Lavoro</strong>: <strong>Ore</strong>, <strong>Offerte e fatture</strong> e <strong>Diario</strong> del progetto.</li>
+<li><strong>Anagrafica</strong>: dati e contatti del cliente.</li>
 </ul>
+<p>La <strong>consegna</strong> (lo ZIP per il cliente, sezione 9) e <strong>Crea un appuntamento…</strong> stanno nel menu <strong>⋯</strong>.</p>
 <p>Le <strong>aree</strong> funzionano allo stesso modo:</p>
 <p><img alt="Pagina di un'area" src="img/area.png" /></p>
 <h2 id="6-quando-un-file-non-si-trova">6. Quando un file non si trova</h2>
@@ -290,6 +307,21 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <p>Il ripristino crea sempre <strong>file nuovi</strong>, accanto agli originali: non sovrascrive niente.</p>
 <p>Gli elenchi seguono quello che c'è davvero sul NAS. Se cancelli a mano delle versioni dalla cartella del backup, spariscono dagli elenchi appena apri la pagina Backup. Se cancelli un file da «Ultimo stato», il backup successivo lo copia di nuovo. Se scegli una cartella di destinazione nuova, il primo backup ci copia tutto; le versioni rimaste nella cartella vecchia non sono più elencate, ma restano lì. Quando il NAS non è raggiungibile gli elenchi restano com'erano.</p>
 <h2 id="11-le-altre-impostazioni">11. Le altre impostazioni</h2>
+<p>Le impostazioni sono divise in tre gruppi, nella colonna a sinistra della pagina:</p>
+<ul>
+<li><strong>Generale</strong>: Aspetto e avvio, Programmi, Etichette, Archivio;</li>
+<li><strong>Lavoro</strong>: Ore e attività, Offerte e fatture, Calendario;</li>
+<li><strong>Dati e sicurezza</strong>: Backup sul NAS, Ricerca e dati, Assistenti AI.</li>
+</ul>
+<p>Non ricordi dove sta un'impostazione? Scrivi una parola nel campo <strong>Cerca un'impostazione</strong> (per esempio <em>km</em> o <em>tema</em>) e premi <strong>Invio</strong>.</p>
+<h3 id="ore-e-attivita">Ore e attività</h3>
+<ul>
+<li><strong>Ore della giornata</strong>: l'obiettivo (predefinito 8) e i giorni lavorativi (dal lunedì al venerdì).</li>
+<li><strong>Tariffa oraria</strong> e <strong>tariffa al km</strong>, usate quando prepari una fattura dalle ore.</li>
+<li><strong>Tipi di attività</strong>: uno per riga (Sviluppo, Collaudo e messa in servizio, Riunione, Trasferta…). Aggiungi, togli o rinomina quelli che ti servono.</li>
+</ul>
+<h3 id="calendario">Calendario</h3>
+<p>Vedi la sezione 12, <em>Appuntamenti di Google Calendar</em>.</p>
 <h3 id="programmi">Programmi</h3>
 <p><img alt="Impostazioni Programmi" src="img/impostazioni-programmi.png" /></p>
 <ul>
@@ -339,6 +371,22 @@ code, kbd { font: 14px Consolas, monospace; background: var(--code); padding: 0 
 <p>Nel menu <strong>⋯</strong> di ogni scadenza: <strong>Ricordamelo domani</strong> (o tra 3 giorni, tra una settimana) sospende gli avvisi senza spostare la data; <strong>Salta questa volta</strong>; <strong>Modifica</strong>; <strong>Elimina</strong> (se ha già uno storico viene solo sospesa, e la ritrovi in <em>Concluse o sospese</em>).</p>
 <p><strong>Gli avvisi</strong> arrivano dall'icona vicino all'orologio, anche con la finestra chiusa: ogni ora per quello che è in ritardo o scade oggi, una volta al giorno per quello che scade nei prossimi giorni. Clicca l'avviso per aprire le scadenze. Se il PC era spento, li vedi appena riapri il programma.</p>
 <p><strong>Calendario</strong>: la scheda <em>Calendario</em> mostra il mese, con i giorni festivi in grigio e le scadenze colorate (rosso in ritardo, arancione oggi, blu nei prossimi giorni). Con <strong>Esporta calendario</strong> salvi un file <code>.ics</code> con i prossimi 12 mesi da aprire con Outlook o da importare nel calendario del telefono. È solo una copia: le modifiche si fanno in ProjectLinks.</p>
+<h3 id="appuntamenti-di-google-calendar">Appuntamenti di Google Calendar</h3>
+<p>ProjectLinks può <strong>mostrare</strong> i tuoi appuntamenti di Google Calendar nel calendario delle scadenze (in azzurro), nel pannello Oggi e nel foglio delle ore. Non scrive mai nel tuo calendario.</p>
+<p><strong>Per collegarlo</strong> (una volta sola):
+1. In Google Calendar, dal computer: <strong>Impostazioni</strong> → clic sul tuo calendario a sinistra → <strong>Integra calendario</strong> → copia l'<strong>Indirizzo segreto in formato iCal</strong> (non quello pubblico).
+2. In ProjectLinks: <strong>Impostazioni → Calendario</strong> → spunta <em>Leggi gli appuntamenti dai calendari qui sotto</em> → incolla l'indirizzo, dai un nome e premi <strong>Aggiungi</strong>.</p>
+<p>L'indirizzo segreto è come una password: chi lo conosce vede i tuoi appuntamenti. ProjectLinks lo tiene in Gestione credenziali di Windows e non lo mostra più. Se pensi che qualcuno lo conosca, in Google premi <em>Reimposta</em> e incolla quello nuovo. Il calendario si rilegge all'avvio e ogni 15 minuti; senza rete vedi l'ultima copia letta.</p>
+<p><strong>Un appuntamento nuovo</strong>: <strong>Nuovo appuntamento</strong> nella pagina Scadenze, <strong>+ Nuovo → Appuntamento</strong>, oppure dal menu <strong>⋯</strong> di un progetto. Scrivi titolo, giorno, ora, luogo e progetto, poi <strong>Apri in Google Calendar</strong>: si apre una finestra di ProjectLinks con l'appuntamento già scritto in Google. Controllalo e premi <strong>Salva</strong> lì. La prima volta Google ti chiede di accedere. Se nella finestra l'accesso non va, premi <strong>Apri nel browser</strong>; se preferisci sempre il browser, in <em>Impostazioni → Calendario</em> togli la spunta da <em>Apri Google Calendar in una finestra di ProjectLinks</em>. Per un progetto con dati riservati il nome del progetto non viene scritto nell'appuntamento.</p>
+<h3 id="le-ore-della-giornata">Le ore della giornata</h3>
+<p>La pagina <strong>Ore</strong> ha tre schede:</p>
+<ul>
+<li><strong>Giorno</strong>: una riga per ogni attività, con progetto, tipo di attività, durata (<em>1:30</em>) oppure dalle/alle, fatturabile, km, spese e note. Ogni riga si salva da sola. In alto vedi il totale rispetto all'obiettivo. <strong>Spalma sul giorno</strong> distribuisce le ore mancanti sui progetti delle ultime settimane: controlla e correggi. <strong>Copia da…</strong> riprende le righe dell'ultimo giorno con ore. <strong>Dal calendario</strong> trasforma un appuntamento in una riga di ore.</li>
+<li><strong>Settimana</strong>: le ore di ogni giorno per progetto. In rosso i giorni sotto l'obiettivo.</li>
+<li><strong>Riepilogo</strong>: le ore del periodo per cliente, per attività e per progetto, con km e spese. Scegli un cliente ed <strong>Esporta CSV</strong> per mandargli il resoconto.</li>
+</ul>
+<p>Se il cronometro resta acceso la sera o per più di 5 ore, l'icona vicino all'orologio te lo ricorda. Se chiudi il programma con il cronometro acceso, ti chiede se fermarlo.</p>
+<p>Il venerdì apri <strong>Lavoro → Revisione della settimana</strong> per vedere in una pagina sola i giorni con poche ore, le ore non fatturate, le offerte ferme, le fatture da sollecitare, le scadenze della prossima settimana e i promemoria aperti. <strong>Lavoro → Commesse</strong> mostra le commesse per fase: trascina una scheda per cambiarne la fase.</p>
 <h2 id="13-assistenti-ai-mcp">13. Assistenti AI (MCP)</h2>
 <p>ProjectLinks ha un <strong>server MCP</strong> integrato: un assistente AI che gira sul tuo PC (Claude Code, Claude Desktop e gli altri programmi che supportano MCP, il protocollo standard per collegare gli assistenti ai programmi) può usare ProjectLinks come lo usi tu. Gli chiedi a parole <em>«trova l'offerta della pompa per Rossi e dimmi il prezzo»</em>, <em>«cosa scade questo mese?»</em>, <em>«il backup è a posto?»</em>, <em>«crea la commessa Verdi con le sezioni standard e collega la cartella D:\Lavoro\Verdi»</em>, e lui fa le ricerche, legge i documenti e ti risponde.</p>
 <p><strong>È spento finché non lo accendi.</strong> In <strong>Impostazioni → Assistenti AI</strong> attiva <em>Permetti agli assistenti AI di usare ProjectLinks</em>. Da quel momento l'assistente può <strong>consultare</strong>: progetti, aree, collegamenti, ricerca anche dentro i file, testo dei documenti, scadenze, promemoria, stato del backup, versioni salvate. Il resto lo decidi tu, con tre interruttori:</p>

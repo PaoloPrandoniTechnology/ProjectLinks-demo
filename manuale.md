@@ -40,19 +40,22 @@ Se apri ProjectLinks quando è già aperto, ritrovi la stessa finestra: non se n
 
 ![La pagina Inizio](img/inizio.png)
 
-La finestra ha sempre tre parti.
+La finestra è fatta così:
 
 | Dove | Cosa c'è | |
 |---|---|---|
-| **A sinistra** | Il menu principale e l'elenco di aree e progetti, ognuno col suo colore. Il campo *Filtra* trova un progetto scrivendo una parte del nome o del cliente. | ![Barra laterale](img/d-barra-laterale.png) |
-| **In alto** | La ricerca, sempre a portata di mano. Puoi anche premere **Ctrl+K** da qualsiasi pagina. | ![Ricerca in alto](img/d-ricerca-in-alto.png) |
+| **Tutto a sinistra** | La colonna delle icone: **Oggi**, **Progetti**, **Ore**, **Lavoro**, **Scadenze**, **Cerca**, poi in basso **Backup** e **Impostazioni**. | |
+| **Pannello Progetti** | L'elenco di aree, clienti e progetti, ognuno col suo colore. Il campo *Filtra* trova un progetto scrivendo una parte del nome o del cliente. **Ctrl+B** lo apre e lo chiude. | ![Barra laterale](img/d-barra-laterale.png) |
+| **In alto** | **Cerca o comando**, sempre a portata di mano (**Ctrl+K** da qualsiasi pagina): trova file e progetti, ma anche comandi come *nuova fattura* o *ore di oggi*. Accanto, **+ Nuovo** (**Ctrl+N**) crea un progetto, ore, una scadenza, un promemoria, una nota, un'offerta, una fattura o un appuntamento, aprendo subito il modulo giusto. | ![Ricerca in alto](img/d-ricerca-in-alto.png) |
 | **Al centro** | La pagina che stai guardando. | |
+| **Pannello Oggi**, a destra | Le ore di oggi, il cronometro, le scadenze vicine, i promemoria, gli appuntamenti e la nota veloce. | |
+| **In basso** | La barra di stato: backup, controllo dei file, ore di oggi. | |
 
-**Più spazio alla pagina.** Trascina il bordo destro della barra a sinistra per allargarla o stringerla (doppio clic sul bordo: larghezza normale). Il pulsante accanto al nome del programma la riduce alle sole icone e ai colori dei progetti: passando sopra col mouse vedi i nomi. Il programma si ricorda la scelta.
+**Più spazio alla pagina.** I due pannelli si possono **fissare** (restano aperti accanto alla pagina) oppure lasciare **mobili** (si aprono sopra la pagina e si chiudono da soli quando clicchi fuori): usa la puntina in alto nel pannello (*Fissa o sgancia*). I tre pulsanti in alto a destra mostrano o nascondono il pannello Progetti, la barra di stato e il pannello Oggi. Il programma si ricorda la scelta.
 
-![Barra laterale compatta](img/barra-compatta.png)
+**Nota veloce da qualsiasi programma.** Premi **Ctrl+Alt+P** anche mentre lavori in un altro programma: ProjectLinks viene in primo piano con il cursore nella nota veloce. Dal menu dell'icona vicino all'orologio (tasto destro) trovi anche **Nuovo promemoria** e **Ore di oggi**.
 
-Nella pagina **Inizio** quattro riquadri ti dicono a colpo d'occhio se va tutto bene:
+Nella pagina **Oggi** quattro riquadri ti dicono a colpo d'occhio se va tutto bene:
 
 ![Riquadri di stato](img/d-riepilogo.png)
 
@@ -163,11 +166,14 @@ Accanto al nome vedi se le cartelle sono salvate: **Nel backup**, **N di M non n
 
 Ogni progetto e area ha un colore, la sua «linguetta», che vedi nella barra laterale, nella pagina Inizio e nelle ricerche. Per cambiarlo: scheda **Dettagli** → **Colore**, oppure **tasto destro** sul progetto nella colonna di sinistra. Si salva subito.
 
-### Le altre schede del progetto
+### Le schede del progetto
 
-- **Consegna**: prepara uno ZIP per il cliente (sezione 9).
-- **Dettagli**: progetto o area, nome, cliente, date, note, stato, colore, dati riservati ed etichette.
-- **Registro**: la storia dei collegamenti, per esempio quando un file è stato spostato e ritrovato.
+- **Panoramica**: progetto o area, nome, cliente, date, note, stato, colore, dati riservati ed etichette; per una commessa anche fase, ore previste e stato dei repository Git. Per un cliente: il riepilogo di ore, offerte e fatture.
+- **File**: cartelle e file collegati (descritti sopra) e il registro dei collegamenti, per esempio quando un file è stato spostato e ritrovato.
+- **Lavoro**: **Ore**, **Offerte e fatture** e **Diario** del progetto.
+- **Anagrafica**: dati e contatti del cliente.
+
+La **consegna** (lo ZIP per il cliente, sezione 9) e **Crea un appuntamento…** stanno nel menu **⋯**.
 
 Le **aree** funzionano allo stesso modo:
 
@@ -289,6 +295,24 @@ Gli elenchi seguono quello che c'è davvero sul NAS. Se cancelli a mano delle ve
 
 ## 11. Le altre impostazioni
 
+Le impostazioni sono divise in tre gruppi, nella colonna a sinistra della pagina:
+
+- **Generale**: Aspetto e avvio, Programmi, Etichette, Archivio;
+- **Lavoro**: Ore e attività, Offerte e fatture, Calendario;
+- **Dati e sicurezza**: Backup sul NAS, Ricerca e dati, Assistenti AI.
+
+Non ricordi dove sta un'impostazione? Scrivi una parola nel campo **Cerca un'impostazione** (per esempio *km* o *tema*) e premi **Invio**.
+
+### Ore e attività
+
+- **Ore della giornata**: l'obiettivo (predefinito 8) e i giorni lavorativi (dal lunedì al venerdì).
+- **Tariffa oraria** e **tariffa al km**, usate quando prepari una fattura dalle ore.
+- **Tipi di attività**: uno per riga (Sviluppo, Collaudo e messa in servizio, Riunione, Trasferta…). Aggiungi, togli o rinomina quelli che ti servono.
+
+### Calendario
+
+Vedi la sezione 12, *Appuntamenti di Google Calendar*.
+
 ### Programmi
 
 ![Impostazioni Programmi](img/impostazioni-programmi.png)
@@ -360,6 +384,30 @@ Nel menu **⋯** di ogni scadenza: **Ricordamelo domani** (o tra 3 giorni, tra u
 **Gli avvisi** arrivano dall'icona vicino all'orologio, anche con la finestra chiusa: ogni ora per quello che è in ritardo o scade oggi, una volta al giorno per quello che scade nei prossimi giorni. Clicca l'avviso per aprire le scadenze. Se il PC era spento, li vedi appena riapri il programma.
 
 **Calendario**: la scheda *Calendario* mostra il mese, con i giorni festivi in grigio e le scadenze colorate (rosso in ritardo, arancione oggi, blu nei prossimi giorni). Con **Esporta calendario** salvi un file `.ics` con i prossimi 12 mesi da aprire con Outlook o da importare nel calendario del telefono. È solo una copia: le modifiche si fanno in ProjectLinks.
+
+### Appuntamenti di Google Calendar
+
+ProjectLinks può **mostrare** i tuoi appuntamenti di Google Calendar nel calendario delle scadenze (in azzurro), nel pannello Oggi e nel foglio delle ore. Non scrive mai nel tuo calendario.
+
+**Per collegarlo** (una volta sola):
+1. In Google Calendar, dal computer: **Impostazioni** → clic sul tuo calendario a sinistra → **Integra calendario** → copia l'**Indirizzo segreto in formato iCal** (non quello pubblico).
+2. In ProjectLinks: **Impostazioni → Calendario** → spunta *Leggi gli appuntamenti dai calendari qui sotto* → incolla l'indirizzo, dai un nome e premi **Aggiungi**.
+
+L'indirizzo segreto è come una password: chi lo conosce vede i tuoi appuntamenti. ProjectLinks lo tiene in Gestione credenziali di Windows e non lo mostra più. Se pensi che qualcuno lo conosca, in Google premi *Reimposta* e incolla quello nuovo. Il calendario si rilegge all'avvio e ogni 15 minuti; senza rete vedi l'ultima copia letta.
+
+**Un appuntamento nuovo**: **Nuovo appuntamento** nella pagina Scadenze, **+ Nuovo → Appuntamento**, oppure dal menu **⋯** di un progetto. Scrivi titolo, giorno, ora, luogo e progetto, poi **Apri in Google Calendar**: si apre una finestra di ProjectLinks con l'appuntamento già scritto in Google. Controllalo e premi **Salva** lì. La prima volta Google ti chiede di accedere. Se nella finestra l'accesso non va, premi **Apri nel browser**; se preferisci sempre il browser, in *Impostazioni → Calendario* togli la spunta da *Apri Google Calendar in una finestra di ProjectLinks*. Per un progetto con dati riservati il nome del progetto non viene scritto nell'appuntamento.
+
+### Le ore della giornata
+
+La pagina **Ore** ha tre schede:
+
+- **Giorno**: una riga per ogni attività, con progetto, tipo di attività, durata (*1:30*) oppure dalle/alle, fatturabile, km, spese e note. Ogni riga si salva da sola. In alto vedi il totale rispetto all'obiettivo. **Spalma sul giorno** distribuisce le ore mancanti sui progetti delle ultime settimane: controlla e correggi. **Copia da…** riprende le righe dell'ultimo giorno con ore. **Dal calendario** trasforma un appuntamento in una riga di ore.
+- **Settimana**: le ore di ogni giorno per progetto. In rosso i giorni sotto l'obiettivo.
+- **Riepilogo**: le ore del periodo per cliente, per attività e per progetto, con km e spese. Scegli un cliente ed **Esporta CSV** per mandargli il resoconto.
+
+Se il cronometro resta acceso la sera o per più di 5 ore, l'icona vicino all'orologio te lo ricorda. Se chiudi il programma con il cronometro acceso, ti chiede se fermarlo.
+
+Il venerdì apri **Lavoro → Revisione della settimana** per vedere in una pagina sola i giorni con poche ore, le ore non fatturate, le offerte ferme, le fatture da sollecitare, le scadenze della prossima settimana e i promemoria aperti. **Lavoro → Commesse** mostra le commesse per fase: trascina una scheda per cambiarne la fase.
 
 ## 13. Assistenti AI (MCP)
 

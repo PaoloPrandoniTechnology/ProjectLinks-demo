@@ -8,12 +8,25 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') document.querySelectorAll('details.menu[open]').forEach(m => m.removeAttribute('open'));
-    // Ctrl+K: jump to the search box from anywhere.
-    if (e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'k') {
+    // Ctrl+K (or Ctrl+P): jump to "Cerca o comando" from anywhere; Ctrl+N: the "Nuovo" menu.
+    const k = e.key.toLowerCase();
+    if (e.ctrlKey && !e.altKey && !e.shiftKey && (k === 'k' || k === 'p')) {
         const box = document.querySelector('.topbar input[type=search]');
         if (box) { e.preventDefault(); box.focus(); box.select(); }
     }
+    if (e.ctrlKey && !e.altKey && !e.shiftKey && k === 'n') {
+        const menu = document.querySelector('details.new-menu');
+        if (menu) { e.preventDefault(); menu.setAttribute('open', ''); menu.querySelector('.menu-item')?.focus(); }
+    }
+    // Arrows choose in the list of "Cerca o comando" instead of moving the caret.
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target instanceof Element && e.target.closest('.cmd-box')) e.preventDefault();
+    // "?": the keyboard shortcuts, outside text fields.
+    if (e.key === '?' && !(e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable=true]'))) {
+        const help = document.getElementById('shortcuts');
+        if (help) { e.preventDefault(); help.open ? help.close() : help.showModal(); }
+    }
 });
+window.plBlur = () => { if (document.activeElement instanceof HTMLElement) document.activeElement.blur(); };
 
 // Drag & drop from Explorer: only inside the ProjectLinks window (WebView2), which can read the real paths.
 // The files are handed to the app as references: they are never moved or copied.
@@ -70,54 +83,6 @@ document.addEventListener('keydown', e => {
         depth = 0;
         hide();
         webview.postMessageWithAdditionalObjects(JSON.stringify({ type: 'drop', projectId }), e.dataTransfer.files);
-    });
-})();
-
-// Sidebar: drag its edge to resize, the button to make it compact. Remembered by this window (per-viewer convenience).
-(function () {
-    const root = document.documentElement;
-    const MIN = 200, MAX = 480, DEFAULT = 272;
-    const save = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { } };
-    const setWidth = w => {
-        w = Math.round(Math.min(MAX, Math.max(MIN, w)));
-        root.style.setProperty('--side-w', w + 'px');
-        save('pl.sideW', w);
-    };
-    const current = () => document.querySelector('.side')?.getBoundingClientRect().width || DEFAULT;
-
-    document.addEventListener('click', e => {
-        if (!e.target.closest('[data-side-toggle]')) return;
-        const compact = root.classList.toggle('side-compact');
-        save('pl.sideCompact', compact ? '1' : null);
-    });
-    document.addEventListener('dblclick', e => {
-        if (!e.target.closest('.side-resizer')) return;
-        root.style.removeProperty('--side-w');
-        save('pl.sideW', null);
-    });
-    document.addEventListener('pointerdown', e => {
-        const handle = e.target.closest('.side-resizer');
-        if (!handle || e.button !== 0) return;
-        e.preventDefault();
-        handle.setPointerCapture(e.pointerId);
-        root.classList.add('side-resizing');
-        const move = ev => setWidth(ev.clientX);
-        const up = () => {
-            root.classList.remove('side-resizing');
-            handle.removeEventListener('pointermove', move);
-            handle.removeEventListener('pointerup', up);
-            handle.removeEventListener('pointercancel', up);
-        };
-        handle.addEventListener('pointermove', move);
-        handle.addEventListener('pointerup', up);
-        handle.addEventListener('pointercancel', up);
-    });
-    document.addEventListener('keydown', e => {
-        if (!e.target.closest || !e.target.closest('.side-resizer')) return;
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-            e.preventDefault();
-            setWidth(current() + (e.key === 'ArrowRight' ? 16 : -16));
-        }
     });
 })();
 

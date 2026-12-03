@@ -8,8 +8,8 @@
     <script>
         // GitHub Pages serves the demo under /<repository>/; locally it is the site root.
         document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '" />');
-        try { const w = localStorage.getItem('pl.sideW'); if (w) document.documentElement.style.setProperty('--side-w', w + 'px'); if (localStorage.getItem('pl.sideCompact') === '1') document.documentElement.classList.add('side-compact'); } catch { }
     </script>
+    <script src="layout.js"></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="app.css" />
     <link rel="stylesheet" href="demo.css" />
